@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "edit_roots": ["src/mapper", "tests"],
+  "approvers": {
+    "decision": ["domain-owner"],
+    "plan": ["maintainer"],
+    "checkpoint": ["maintainer"],
+    "scope": ["maintainer"],
+    "verification": ["maintainer"],
+    "final": ["maintainer"]
+  },
+  "max_remediation_cycles": 3,
+  "checks": {
+    "diff-check": {"argv": ["git", "diff", "--check", "HEAD"], "cwd": ".", "timeout_seconds": 30, "requires_tests": false},
+    "mapper-tests": {"argv": ["python", "-m", "unittest", "discover", "-s", "tests", "-p", "test_mapper.py"], "cwd": ".", "timeout_seconds": 120, "requires_tests": true}
+  },
+  "tiers": {
+    "T1": {"plan_approval": "policy", "review": "self", "final_acceptance": "policy", "required_checks": ["diff-check"]},
+    "T2": {"plan_approval": "policy", "review": "independent", "final_acceptance": "human", "required_checks": ["mapper-tests"]},
+    "T3": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "mapper-tests"]},
+    "T4": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "mapper-tests"]}
+  }
+}

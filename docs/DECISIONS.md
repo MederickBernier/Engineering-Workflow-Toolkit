@@ -1,0 +1,65 @@
+# Decisions and inputs
+
+Prepared 2026-12-06. These are build planning decisions, not EWT run approvals.
+The original handoff remains the specification baseline. Its source-conversation
+link was not accessed; the local handoff is sufficient for this preparation.
+
+## Adopted preparation defaults
+
+| ID | Decision | Basis and effect |
+|---|---|---|
+| P01 | Build MVP 1 before the local CLI. | Handoff sections 1 and 10; current work prepares implementation only. |
+| P02 | Keep the exact four schemas and mapper records from the handoff. | Avoid speculative contract edits before workflow design; all mapper content remains synthetic. |
+| P03 | Propose Python 3 for MVP 2 and `unittest` for its tests. | No existing language or test convention; `python` resolves to 3.13.3. Runtime range and dependencies remain to be established. |
+| P04 | Portable Markdown and local files are the primary interface. | No native skill discovery, connector, subagent or hosted service is required. |
+| P05 | Keep live run data ignored and normalize source text line endings. | Handoff retention defaults and cross-platform fingerprint stability. |
+| P06 | Use focused commits and push useful passing checkpoints. | Explicit authorization in the operator's preparation request. Applies to this repo, not every future EWT run. |
+| P07 | Preserve the existing `master` branch for bootstrap. | Repo had no commits and origin returned no refs. Use `codex/` for new branches; no branch rename is needed. |
+| P08 | Leave active policy creation to EWT-B03. | Fixture paths, roles and mapper command do not describe this source repository. No live-ticket support is claimed. |
+
+## Inputs needed before the relevant stage
+
+Preparation can finish without these answers. Resolve each before its dependent
+action; reuse existing authorized facts and ask only when the missing input matters.
+
+| ID | Input | Needed by | Safe action while unresolved |
+|---|---|---|---|
+| O01 | Actual decision, plan, checkpoint, scope, verification and final approver identities for this source repo and separately for each consumer. Confirm any role mapping rather than inferring it from Git authorship. | EWT-B03 policy activation and live tickets. | Author workflow, schemas, synthetic fixtures and proposed mappings. |
+| O02 | Real edit roots and approved check commands for the adopting repository. Include their effects, working directories, test counts and tool availability. | EWT-B03; first live run. | Inspect and propose checks. Do not copy mapper paths or assume a zero-test pass is sufficient. |
+| O03 | Independent reviewer path for T2+, human or separately authorized fresh context. | Review stage of a qualifying live run. | Prepare an exportable packet; fixtures inject clearly labeled reviewer responses. |
+| O04 | Approved schema validator/dependency and supported Python/platform range. | MVP 2 dependency declaration and installation; schema automation earlier if desired. | Use the handoff's explicit manual review fallback in MVP 1. Current preparation checks syntax and extraction only. |
+| O05 | Consumer retention/export restrictions and approved ticket source when different from pasted text/local files. | First adoption in each consumer. | Default to ignored local records; use approved references or operator-held checkpoints when retention is restricted. |
+| O06 | License and intended distribution mechanism. | Sharing a release, installing across organizations or publishing packages. | Keep source development in the existing repo. This request authorizes its Git pushes; no license is invented. |
+| O07 | Any CI, connector, PR creation, deployment or release integration. | The specific external integration. | Keep local delivery; use this repo's authorized commits/pushes only. |
+
+## Contract questions to settle during design
+
+1. **Approval subject encoding.** Section 8 requires equivalent-check and scope
+   grants to bind structured details, but the approval schema exposes only
+   `gate`, `subject`, `digest`, outcome and provenance. Define an unambiguous subject
+   and referenced artifact convention, or propose a versioned schema change,
+   before implementing the evaluator. Do the same for checkpoint input manifests.
+2. **Early-phase contract.** Intake can have a null state tier while the contract
+   requires a non-null tier and nonempty scope/criteria. Allow the contract file to
+   be absent until complete, as section 8 permits, and keep provisional notes in
+   `ticket.md`/`discovery.md`; never write a malformed placeholder contract.
+3. **Finding persistence.** Specify how finding history is carried across candidate
+   reviews and how explicit resolution/dismissal evidence closes the same ID.
+   Absence from a later review cannot silently close it.
+4. **Plan/candidate manifests.** Specify manifest paths, modes, relevant local
+   verification inputs, handling of dirty starting state, and exclusions for
+   mutable run logs/state. Avoid identity changes caused by recording the check
+   itself. Pin canonical JSON and LF normalization with golden examples in MVP 2.
+5. **Safe command launchers and process cleanup.** Specify explicit configuration
+   for repository-required launchers without silently adding unknown policy
+   fields. Define Windows and Unix timeout/child-process behavior and test it.
+6. **Fixture completeness.** The provided mapper records refer to ticket, logs,
+   plan and reviewer artifacts that are not supplied. Their illustrative digests
+   cannot pass a live readiness check. Complete labeled fixture artifacts or use
+   a disposable repo with real observed identities in EWT-B03/B04.
+7. **Initial Git history.** Consumer runs need a usable recorded base revision.
+   Document an explicit policy for an unborn repository; do not assume `HEAD`
+   exists or manufacture a base. This source repository now has a baseline commit.
+
+Resolve ordinary internal conventions as recorded A1 choices. Escalate decisions
+that alter public formats, authority or behavior with the exact proposed change.

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "run_id", "ticket_id", "sequence", "updated_at", "status", "current_phase", "completed_phases", "tier", "base_revision", "plan_digest", "candidate", "decisions", "approvals", "remediation_cycles", "blocker"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {"type": "string", "pattern": "^ewt-[a-z0-9][a-z0-9-]{0,62}$"},
+    "ticket_id": {"$ref": "#/$defs/text"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "updated_at": {"$ref": "#/$defs/time"},
+    "status": {"enum": ["IN_PROGRESS", "WAITING_FOR_INPUT", "BLOCKED", "READY_FOR_REVIEW", "ACCEPTED", "CANCELLED"]},
+    "current_phase": {"$ref": "#/$defs/phase"},
+    "completed_phases": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/phase"}},
+    "tier": {"enum": [null, "T1", "T2", "T3", "T4"]},
+    "base_revision": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/text"}]},
+    "plan_digest": {"$ref": "#/$defs/optional_digest"},
+    "candidate": {"$ref": "#/$defs/optional_digest"},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}},
+    "approvals": {"type": "array", "items": {"$ref": "#/$defs/approval"}},
+    "remediation_cycles": {"type": "integer", "minimum": 0},
+    "blocker": {
+      "type": ["object", "null"],
+      "required": ["reason", "resume_when", "reference"],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {"$ref": "#/$defs/text"},
+        "resume_when": {"$ref": "#/$defs/text"},
+        "reference": {"$ref": "#/$defs/text"}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "time": {"type": "string", "format": "date-time"},
+    "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "optional_digest": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/digest"}]},
+    "phase": {"enum": ["intake", "discovery", "impact", "plan", "implement", "verify", "review", "delivery"]},
+    "decision": {
+      "type": "object",
+      "required": ["id", "category", "question", "evidence_refs", "blocking", "resolution"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^D[1-9][0-9]*$"},
+        "category": {"enum": ["A0", "A1", "A2", "A3"]},
+        "question": {"$ref": "#/$defs/text"},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+        "blocking": {"type": "boolean"},
+        "resolution": {
+          "type": ["object", "null"],
+          "required": ["answer", "actor", "at", "source_ref"],
+          "additionalProperties": false,
+          "properties": {
+            "answer": {"$ref": "#/$defs/text"},
+            "actor": {"$ref": "#/$defs/text"},
+            "at": {"$ref": "#/$defs/time"},
+            "source_ref": {"$ref": "#/$defs/text"}
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["gate", "subject", "digest", "outcome", "actor", "at", "source_ref"],
+      "additionalProperties": false,
+      "properties": {
+        "gate": {"enum": ["plan", "checkpoint", "scope", "equivalent_check", "final"]},
+        "subject": {"$ref": "#/$defs/text"},
+        "digest": {"$ref": "#/$defs/digest"},
+        "outcome": {"enum": ["approved", "denied", "revoked"]},
+        "actor": {"$ref": "#/$defs/text"},
+        "at": {"$ref": "#/$defs/time"},
+        "source_ref": {"$ref": "#/$defs/text"}
+      }
+    }
+  }
+}

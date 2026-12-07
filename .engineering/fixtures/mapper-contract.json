@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "ticket_id": "2049",
+  "source_ref": "ticket.md",
+  "objective": "Keep valid feed quantities in mixed events containing a reserved water slot.",
+  "tier": "T2",
+  "risk_rationale": "An existing mapper owns the behavior. The output schema and persistence are unchanged.",
+  "scope": {
+    "paths": ["src/mapper/feed.py", "tests/test_mapper.py"],
+    "restricted_actions": []
+  },
+  "invariants": ["Retain existing validation for invalid feed quantities.", "Preserve the output schema and persistence contract."],
+  "criteria": [
+    {"id": "AC1", "statement": "A mixed event emits its valid feed quantity and omits the reserved water slot.", "check_ids": ["mapper-tests"]},
+    {"id": "AC2", "statement": "An event with an invalid feed quantity is still rejected.", "check_ids": ["mapper-tests"]}
+  ],
+  "risks": [
+    {"risk": "Filtering slot types may accidentally bypass feed validation.", "mitigation": "Check the mixed event and invalid feed in separate tests.", "check_ids": ["mapper-tests"]}
+  ],
+  "additional_checks": [],
+  "checkpoints": []
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "ewt-2049-01",
+  "ticket_id": "2049",
+  "sequence": 12,
+  "updated_at": "2026-01-15T15:15:00Z",
+  "status": "READY_FOR_REVIEW",
+  "current_phase": "delivery",
+  "completed_phases": ["intake", "discovery", "impact", "plan", "implement", "verify", "review"],
+  "tier": "T2",
+  "base_revision": "0987654321098765432109876543210987654321",
+  "plan_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "candidate": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "decisions": [
+    {
+      "id": "D1",
+      "category": "A2",
+      "question": "Should reserved water quantities be skipped or retained?",
+      "evidence_refs": ["ticket.md", "repo:tests/test_mapper.py"],
+      "blocking": true,
+      "resolution": {"answer": "Skip reserved water quantities.", "actor": "domain-owner", "at": "2026-01-15T14:20:00Z", "source_ref": "fixture:decision-D1"}
+    }
+  ],
+  "approvals": [
+    {"gate": "plan", "subject": "implementation-plan", "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "outcome": "approved", "actor": "policy", "at": "2026-01-15T14:40:00Z", "source_ref": "fixture:mapper-policy.json#/tiers/T2"}
+  ],
+  "remediation_cycles": 0,
+  "blocker": null
+}
