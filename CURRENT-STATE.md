@@ -109,6 +109,10 @@ or new host has passed.
   LF/CRLF portability and binary preservation. Source-policy schema validation
   passed for the exact handoff edit root. Core implementation is unchanged; its full suite is
   not rerun solely for this documentation/source-check change.
+- Fresh local clone of **e2578f5**: repository check and all **17 source checker
+  tests passed**. A disposable source edit was rejected as stale at exit 1;
+  reviewing/refreshing its handoff restored a passing check. Git's Windows helper
+  required host permission outside the restricted sandbox for the clone itself.
 
 ## Next work: B08
 
@@ -189,5 +193,5 @@ renamed source files, then refresh again if the source changes.
 <!-- source-snapshot:start -->
 Source snapshot: sha256:448fd7369fbd3684dd8987eab37f5cc99dd58d94d952bee69f9f0ca9c29e7ac1
 Source files: 86
-Latest change: Added clone-ready resume documentation, mandatory upkeep and a source freshness guard. Exact maintenance root/schema validated; 17 source tests passed; B08 remains next.
+Latest change: Added and verified the maintained clone-ready handoff. Fresh local clone of e2578f5 passed source checks/17 tests; stale edits failed until reviewed refresh. B08 remains next.
 <!-- source-snapshot:end -->
