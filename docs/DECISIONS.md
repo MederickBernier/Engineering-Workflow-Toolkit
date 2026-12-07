@@ -147,3 +147,38 @@ distribution/license and future integrations remain scoped inputs for their stag
   input binding and require the latest grant still to approve it. Further batches
   need current subjects/grants. The tool does not authenticate sources or execute
   product effects. B07 will add bounded command execution and evidence capture.
+
+## B07 implementation decisions
+
+- The operator's next-stage request enters bounded verification/evidence capture
+  scope. Original schemas and mapper JSON stay unchanged. Host-permission receipts
+  and observation records are auxiliary formats in
+  [machine conventions](../.engineering/tools/RECORDS.md#verification-permission-and-observation-records).
+- Each invocation requires a unique receipt for permission already granted by the
+  actual host/operator, bound to state/sequence/plan/snapshot and exact command,
+  effects, adapter, output cap and literal redactions. Policy alone does not grant
+  execution. Recording actors hold the verification role; JSON is not identity proof
+  or a mechanism for enlarging host access. Actual host restrictions still apply.
+- Windows uses a kill-on-close Job Object with no breakaway. An isolated trusted
+  helper waits for job assignment before launching direct policy argv; its status
+  channel is separate from command output. Implicit shell/batch dispatch is unsupported;
+  reviewed explicit executable argv stays in policy and the host-permission receipt.
+  Windows behavior follows the
+  [Microsoft process model](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects)
+  and Python's [batch-file warning](https://docs.python.org/3/library/subprocess.html#security-considerations).
+  Unix execution reports unavailable until its process adapter is verified in B09.
+- Output is bounded in memory and sanitized before persistence. Unknown/encoded
+  secrets still require operator retention review; no universal secret detector is
+  claimed. Truncation cannot pass. Explicit unittest and exit-code adapters avoid
+  guessing tool semantics; required tests need a positive unittest pass count.
+- An intent precedes execution; result/log precede evidence and state. The existing
+  owned lock is reused by guarded checkpointing without opening a second writer.
+  Interrupted/stale/uncommitted observations block later operations, including after
+  byte restoration. Recovery is explicit and never infers success; incomplete
+  intents need conservative failed/unknown operator reconciliation. A sealing CLI
+  is not added in this milestone.
+- New attempts invalidate current assessments using earlier attempts; the command
+  does not infer criterion satisfaction. Baseline results retain their own actual
+  fingerprint and never satisfy candidate gates. Source core-test timeout grows
+  from 300 to 900 seconds for the expanded real-process/disposable-repo suite;
+  no tests, required checks or outcome gates are removed or weakened.

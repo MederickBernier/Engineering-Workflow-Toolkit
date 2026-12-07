@@ -1,6 +1,6 @@
-# Local EWT tools — B06
+# Local EWT tools — B07
 
-The implemented commands are `validate`, `checkpoint` and `recover-lock`.
+The implemented commands are `validate`, `checkpoint`, `recover-lock` and `verify`.
 `validate` loads the four unchanged Draft 2020-12
 schemas, enables UTC date-time validation, checks record/reference invariants and
 reconstructs declared plan/candidate subjects. It is read-only: no state writes,
@@ -92,7 +92,7 @@ read-time checks do not establish race-free write enforcement.
 The tests use disposable temporary Git repositories and injected decisions/reviews.
 They verify deterministic validation/identity behavior, not real human authority or
 successful pilot tickets. Filesystem capabilities unavailable on the test host are
-reported as skips, not passes. There is no verify or ready command yet.
+reported as skips, not passes. The explicit ready command follows in B08.
 
 ## Guarded checkpoints
 
@@ -153,3 +153,67 @@ prevent arbitrary direct filesystem edits, sandbox product actions or establish
 power-loss durability for a multi-file transaction. Files are flushed and state
 visibility uses atomic replacement; only the Windows process/interruption behavior
 has been exercised. Host/operator authority and retention controls remain required.
+
+## Bounded verification
+
+For an active managed run with a complete contract, current plan and candidate:
+
+```powershell
+.\.venv\Scripts\python.exe .engineering/tools/ewt.py verify ewt-example-01 core-tests --host-permission sources/host-core-tests-12.json
+```
+
+The receipt records permission already granted by the actual host/operator for
+the exact command, effects and record writes. It is required, unique to the current
+state/sequence/snapshot, and must be retained unchanged. It is not itself a host
+permission grant or an authenticated identity token. See the complete
+[receipt format](RECORDS.md#verification-permission-and-observation-records).
+An operator/host adapter can capture the invocation receipt from still-valid
+existing authorization within its scope; this does not require asking for a new
+human grant for every unchanged authorized check.
+Missing, denied or mismatched permission prevents process launch. The command
+must belong to the current plan's check set; candidate execution also needs plan
+approval. Later phases must return to verification before rerunning a check.
+
+Policy argv is passed directly with shell disabled, using only its configured cwd.
+No ticket text is interpolated. Windows .bat/.cmd and implicit script launchers
+are rejected; configure reviewed executable argv, such as an interpreter followed
+by an approved script. The launcher executable is resolved once. Child processes
+inherit a Windows Job Object that disallows breakaway and is killed on final handle
+close. A trusted isolated helper waits for job assignment before launching policy
+argv. Timeout, interruption, live leftover descendants and abrupt runner death
+close or terminate the job. Assignment failure never launches the policy command.
+See [Microsoft's Job Object model](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects)
+and [Python's Windows batch-file caveat](https://docs.python.org/3/library/subprocess.html#security-considerations).
+This process containment is not a filesystem/network sandbox. Unix execution
+currently records unavailable; its process adapter remains B09 work.
+
+Output is drained into bounded memory (receipt limit 1 KiB–1 MiB), never a raw log
+file. Logs remove terminal controls and redact known sensitive environment values,
+receipt-supplied literals and common credential assignments. Truncation always
+fails evaluation; a split known-secret prefix at the capture boundary is removed.
+Redaction cannot discover every secret or arbitrary encoding: review retention and
+declare additional literals. Argv is retained exactly, so never embed secrets in it.
+
+The receipt selects an explicit `unittest` or `exit-code` adapter. Required-test
+checks must use unittest, report one unambiguous summary and at least one pass.
+Zero tests, all-skipped tests, reported failures and nonzero exits cannot pass.
+Exit-code checks use the reviewed tool's exit convention and reject recognized
+failure summaries too. Other test formats need an approved equivalent until an
+adapter is implemented. Counts are observed, not supplied through a CLI override.
+
+Use `--stage baseline` in plan/implement/verify to retain a separately fingerprinted
+baseline. It never satisfies candidate criteria. `--skip "reason"` records a deliberate
+nonpassing skip without launching the command; permission for its record writes
+is still required. Missing executables, skipped checks and timeouts remain distinct.
+Exit 0 means an observed passing check, 1 means a nonpass or blocked operation,
+and 2 means invalid records/input or an operational failure.
+
+Every launch first retains an immutable intent. Completion retains a sanitized
+log and before/after observation, then appends evidence using the held writer lock
+and one guarded checkpoint. Failed attempts are durable too. Criterion assessments
+that used an older attempt become unknown; a passing command does not automatically
+establish criterion satisfaction. Changed inputs cannot earn credit. An uncommitted
+or interrupted observation blocks validation/further work even if old bytes are
+restored. Recover a crash marker first, then follow
+[observation reconciliation](RECORDS.md#observation-reconciliation); no command is
+automatically replayed and no orphan is silently discarded.

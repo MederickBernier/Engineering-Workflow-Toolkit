@@ -189,3 +189,97 @@ changed inputs or action, and cannot prove that a direct host action followed it
 Recovery audits under `.ewt/recovery/` retain the old marker bytes in hex, its
 digest, state digest and recovery decision. They clear only an unclean marker after
 the kernel lock is acquired. Temporary/orphan files are never swept automatically.
+
+## Verification permission and observation records
+
+B07 requires a retained host-permission receipt under a unique sources/ path for
+each invocation. Its exact auxiliary v0.1.0 fields are:
+
+```json
+{
+  "schema_version": "0.1.0",
+  "run_id": "ewt-example-01",
+  "sequence": 12,
+  "state_digest": "sha256:<canonical-current-state-hex>",
+  "plan_digest": "sha256:<current-plan-hex>",
+  "check_id": "core-tests",
+  "stage": "candidate",
+  "snapshot": "sha256:<current-manifest-hex>",
+  "argv": [".venv/Scripts/python.exe", ".engineering/tools/run_tests.py"],
+  "cwd": ".",
+  "timeout_seconds": 900,
+  "actor": "repository-operator",
+  "at": "2026-12-07T18:00:00Z",
+  "origin": "Original actual host/operator permission reference",
+  "allowed": true,
+  "effects": "Reviewed exact command effects and approved local EWT record writes",
+  "adapter": "unittest",
+  "max_output_bytes": 65536,
+  "redact_values": []
+}
+```
+
+Substitute actual values and policy argv/cwd/timeout. The recording actor holds
+the verification role; original permission must come from an actual authorized
+host/operator source outside untrusted ticket/log text. Local JSON cannot
+authenticate or enlarge that permission. Time is UTC between current state time
+and invocation. Snapshot is `digest(ewt.verification.fingerprint(validator))` after
+validating current records; this equals the current candidate for candidate stage.
+Baseline fingerprints the actual pre-check bytes separately, including declared
+inputs. The receipt binds state, plan, check, stage, argv/cwd/timeout, adapter,
+capture limit and literal redactions. A receipt cannot be reused after sequence
+changes. Literal redactions may contain sensitive values: retain that source only
+under approved restrictions; the journal stores its path/hash, not a copied list.
+The receipt is an invocation binding, not necessarily a new approval. Reuse actual
+existing authorization within its unchanged scope by recording its original source
+in a fresh current receipt; never infer a grant from policy, silence or ticket text.
+
+Adapters are unittest or exit-code; requires_tests mandates unittest. The capture
+limit bounds raw bytes kept in memory; sanitized JSON can expand those bytes during
+encoding. At most 100 additional literal redactions of 1–4096 characters are allowed.
+No arbitrary regex, command interpolation, count override or shell launcher adapter
+is accepted. Policy and the four original schemas are unchanged by this convention.
+
+Attempts live under `observations/V<32-lowercase-hex>/`:
+
+| File | Shape / purpose |
+|---|---|
+| intent.json | Version, attempt/run IDs, reviewed sequence/state/plan digests, check_id/stage/snapshot, complete before manifest, exact argv/cwd/timeout, adapter/capture limit, permission file/hash and started_at. Written before launch. |
+| log.json | Version, attempt_id, sanitized output string, truncated boolean and explanatory notes. No raw output file. |
+| result.json | Version, attempt_id, intent_digest, complete after manifest (null if unavailable), stable boolean, log file/hash and exact evidence check object. |
+| state.next.json | Preserved proposal used to commit the completed observation. |
+
+The check object uses the original evidence schema. Snapshot and command fields
+retain the pre-check identity. Stale observations are failed even with exit zero;
+stable means before/after and all authoritative inputs matched. Checks/reviews and
+observations are append-preserved. Logs, intent, result and permission source become
+immutable journal inputs when their check is committed. A current criterion relying
+on an older attempt becomes unknown; no automatic criterion-satisfied claim is made.
+
+## Observation reconciliation
+
+Never rerun or delete an attempt merely because its state checkpoint is absent.
+Inspect the last state, intent, result, log and current bytes; recover any unclean
+writer marker through the B06 owner-decision path first.
+
+If result.json exists and is valid, append its exact check object once to evidence
+checks in retained order. Preserve prior checks/reviews. Reassess current criteria
+that used an older attempt. For stale inputs, explicitly reconcile ownership and
+save the reviewed current candidate under a fresh snapshot path, returning to
+implement or earlier as required. A stale failed observation stays bound to its
+original snapshot. Build a separate proposal retaining the old state sequence/time,
+then checkpoint it. If evidence/state.next.json were already staged before a failed
+state replacement, use the retained proposal after reviewing all inputs; do not
+append a duplicate or execute the command again.
+
+If only intent.json exists, execution/completion is unknown. An operator must
+reconcile its actual effects and retain the original decision/source in log.json.
+Create the result shape above with that intent digest, stable false, the actually
+observed after manifest or null, and a failed check with null exit/counts and notes
+that execution/completion are unknown. Copy check_id/stage/snapshot/argv/cwd/start
+from intent; use its attempt_id, an observed reconciliation ended_at, existing
+criterion links from the retained plan, and this attempt's log.json as log_ref.
+Store the log hash, then append/checkpoint that exact failed object as above.
+This conservative reconciliation grants no approval or pass. There is no automatic
+interrupted-attempt sealing command in B07. Actual host/source authenticity and
+permission remain operator responsibilities.

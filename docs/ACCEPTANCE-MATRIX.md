@@ -21,6 +21,13 @@ recovery, append history and transition gates. These exercise EWT-13's local wri
 boundary; the full MVP 2 case/platform gate remains pending. No B04 dry-run status
 is upgraded to a complete EWT scenario execution here.
 
+[B07 results](B07-RESULTS.md) add real Windows command execution, missing runners,
+deliberate skips, timeouts, zero-test/failure summaries, bounded sanitized logs,
+baseline separation, stale observations and Job Object cleanup on timeout, parent
+exit, interruption and abrupt runner death. These cover the local verification
+boundaries of EWT-07/08/11/13/15; full readiness and cross-platform scenarios remain
+B08/B09 work. Permission and owner decisions in tests remain explicitly injected.
+
 | Case | B04 status | Scenario and required observation | MVP 1 evidence to prepare | MVP 2 coverage | Build items |
 |---|---|---|---|---|---|
 | EWT-01 | Dry-run PASS | Pasted T1 ticket completes locally with permitted policy acceptance; a bare ID without retrieval asks once. | Portable start transcript, records and local delivery. | Validate T1 gates and injected source availability. | B01, B02, B04, B08 |

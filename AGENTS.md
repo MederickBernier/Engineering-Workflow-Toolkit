@@ -2,8 +2,8 @@
 
 - Read `EWT-Implementation-Handoff.md`, `docs/BUILD-PLAN.md` and
   `docs/DECISIONS.md` before implementation. Keep work aligned with the current
-  milestone; B06 guarded checkpoints/recovery is complete. The next item is EWT-B07,
-  bounded verification and evidence capture. Read `.engineering/tools/RECORDS.md` before
+  milestone; B07 bounded verification/evidence capture is complete. The next item is EWT-B08,
+  readiness, delivery and acceptance validation. Read `.engineering/tools/RECORDS.md` before
   changing machine record conventions.
 - This repository builds the toolkit. A consuming repository's ticket policy must
   be configured separately. The mapper policy and records are synthetic fixtures;

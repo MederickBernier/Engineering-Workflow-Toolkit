@@ -15,7 +15,8 @@ The mapper policy and records are synthetic examples, never live authority.
 B05/B06 add the [local validator and guarded checkpoint writer](tools/README.md)
 with [machine provenance/snapshot conventions](tools/RECORDS.md). The writer enforces
 sequence, transition and append-history rules for managed checkpoints. Host/operator
-ownership and authentic sources remain necessary; verify/ready commands follow later.
+ownership and authentic sources remain necessary. B07 adds bounded verification;
+the explicit ready command follows later.
 
 ## 1. Entry and authority
 
@@ -406,6 +407,13 @@ explicitly allows it, with source_ref to the actual captured policy. T2+ final
 acceptance and T3+ plan approval cannot be satisfied by policy actor.
 
 ## 6. Verification and evidence
+
+B07 provides optional [bounded local verification](tools/README.md#bounded-verification)
+for managed machine records. Its Windows process adapter requires an explicit
+source-bound host-permission receipt, checks before/after identities and commits
+durable observations. Other platforms remain unavailable until verified. Use
+[observation reconciliation](tools/RECORDS.md#observation-reconciliation) after
+interruption or stale inputs; an old passing attempt cannot bypass a pending one.
 
 Select checks from valid policy and contract. The required set is the union of
 tier-required checks, contract additional checks and every criterion's check IDs.

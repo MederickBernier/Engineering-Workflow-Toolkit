@@ -4,7 +4,7 @@ EWT turns a ticket and an existing repository into a verified, reviewable change
 package. It records decisions, scope, checks and checkpoints so work can resume in
 a fresh session. Consequential decisions remain with the appropriate human.
 
-**Status: MVP 1 delivered; MVP 2 validation and guarded checkpoints complete (EWT-B06).**
+**Status: MVP 1 delivered; MVP 2 bounded verification complete (EWT-B07).**
 The [portable runbook](.engineering/RUNBOOK.md), three templates, five skill files
 and [operator walkthroughs](.engineering/README.md#start-walkthrough-with-pasted-ticket-text)
 are available, along with the [confirmed source policy](docs/POLICY-ADOPTION.md)
@@ -13,8 +13,8 @@ it exercised no complete live workflow or automated enforcement. See the
 [adoption guide and first-ticket invocation](docs/ADOPTION.md).
 Native skill discovery depends on the host; the portable entry works from text.
 The [local CLI](.engineering/tools/README.md) provides `validate`, guarded
-`checkpoint` and explicit `recover-lock`. Verification execution and the readiness command
-remain later MVP 2 work.
+`checkpoint`, explicit `recover-lock` and bounded Windows `verify` with durable
+observations. The readiness command remains B08 work.
 
 ## Start here
 
@@ -29,6 +29,7 @@ remain later MVP 2 work.
 - [MVP 1 exercise results](docs/B04-RESULTS.md): fifteen dry runs, actual observations and limits.
 - [Validator implementation results](docs/B05-RESULTS.md): actual core tests, schema validation and limits.
 - [Checkpoint implementation results](docs/B06-RESULTS.md): guarded writes, process contention and recovery checks.
+- [Verification implementation results](docs/B07-RESULTS.md): bounded command execution, sanitized observations and process cleanup.
 - [Prepared contracts and fixtures](.engineering/README.md): versioned preparation assets.
 
 ## Delivery sequence
@@ -40,7 +41,7 @@ remain later MVP 2 work.
 3. **Pilot:** ten real tickets with intervention, correctness, review and effort metrics.
    Expand packaging or integrations only when the results justify them.
 
-The next work item is **EWT-B07**, bounded verification and evidence capture. Build this
+The next work item is **EWT-B08**, readiness, delivery and acceptance validation. Build this
 toolkit in this repository; adopt and configure it separately in each consuming repository.
 
 ## Development workflow

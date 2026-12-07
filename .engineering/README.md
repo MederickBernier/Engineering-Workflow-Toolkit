@@ -5,9 +5,9 @@ files are implemented. The source policy is configured with confirmed operator
 roles and real checks; complete synthetic fixture materials are supplied. The
 MVP 1 manual delivery gate is complete via fifteen labeled dry runs, with zero
 complete executed EWT scenarios. See [adoption and first-ticket invocation](../docs/ADOPTION.md).
-The [local validator, identity core and guarded checkpoint writer](tools/README.md)
-are available (B05/B06). Next is
-[EWT-B07](../docs/BUILD-PLAN.md#ewt-b07--add-bounded-verification-and-evidence-capture).
+The [local validator, identity core, guarded writer and bounded verification](tools/README.md)
+are available (B05–B07). Next is
+[EWT-B08](../docs/BUILD-PLAN.md#ewt-b08--add-readiness-delivery-and-acceptance-validation).
 
 | Path | Current content |
 |---|---|
@@ -18,10 +18,10 @@ are available (B05/B06). Next is
 | `policy.json` | Actual source-repository roots/checks and confirmed repository-operator roles. |
 | `fixtures/` | Original mapper blocks, initial state, mock supporting artifacts and case setups. |
 | `runs/` | Reserved ignored path for future local run records; no live run has been created. |
-| `tools/` | Validate, guarded checkpoint/recovery CLI, pinned dependencies, modules and tests. |
+| `tools/` | Validate, guarded checkpoint/recovery and Windows verify CLI, pinned dependencies and tests. |
 
 MVP 1 exercises are recorded in [B04 results](../docs/B04-RESULTS.md).
-MVP 2 has implemented validate, checkpoint and recover-lock; verify and ready remain future work.
+MVP 2 has implemented validate, checkpoint, recover-lock and verify; ready remains future work.
 Each adopting repository needs its own valid policy and
 real check commands; do not copy this source policy or the mapper fixture blindly.
 See [policy adoption](../docs/POLICY-ADOPTION.md) and the
