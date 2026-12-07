@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
   "edit_roots": [
-    "README.md", "docs", "scripts", ".agents/skills",
+    "README.md", "CURRENT-STATE.md", "docs", "scripts", ".agents/skills",
     ".engineering/README.md", ".engineering/RUNBOOK.md",
     ".engineering/schemas", ".engineering/templates",
     ".engineering/fixtures", ".engineering/runs", ".engineering/tools"

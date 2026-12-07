@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SPEC = importlib.util.spec_from_file_location(
     "check_repository", Path(__file__).resolve().parents[1] / "check_repository.py")
@@ -80,6 +81,63 @@ class RepositoryCheckTests(unittest.TestCase):
 
     def test_repeated_heading_suffixes(self):
         self.assertEqual(CHECKER.anchors("# Review\n# Review\n"), {"review", "review-1"})
+
+    def handoff(self, names):
+        text = ("# Resume\n\n<!-- source-snapshot:start -->\nSource snapshot: pending\n"
+                "Source files: 0\nLatest change: Initial.\n<!-- source-snapshot:end -->\n")
+        snapshot, count = CHECKER.source_snapshot(self.root, names)
+        self.write(CHECKER.HANDOFF, CHECKER.refresh_handoff(text, snapshot, count, "Reviewed source changes."))
+
+    def test_handoff_detects_changed_added_removed_and_renamed_source(self):
+        self.write("source.py", "value = 1\n")
+        names = ["source.py", CHECKER.HANDOFF]
+        self.handoff(names)
+        self.assertEqual(CHECKER.check_handoff(self.root, names), [])
+        self.write("source.py", "value = 2\n")
+        self.assertIn("stale", CHECKER.check_handoff(self.root, names)[0])
+        self.handoff(names)
+        self.write("added.bin", "new source")
+        self.assertIn("stale", CHECKER.check_handoff(self.root, names + ["added.bin"])[0])
+        (self.root / "source.py").unlink()
+        self.assertIn("stale", CHECKER.check_handoff(self.root, names)[0])
+        # A tracked deletion and the same deletion after commit are equivalent.
+        self.assertEqual(CHECKER.source_snapshot(self.root, names), CHECKER.source_snapshot(self.root, [CHECKER.HANDOFF]))
+        self.write("renamed.py", "value = 2\n")
+        self.assertIn("stale", CHECKER.check_handoff(self.root, ["renamed.py", CHECKER.HANDOFF])[0])
+
+    def test_handoff_portable_line_endings_self_edits_and_binary_bytes(self):
+        path = self.write("requirements.lock", "dependency==1\n")
+        binary = self.root / "asset.bin"
+        binary.write_bytes(b"\x00\r\n")
+        names = ["requirements.lock", "asset.bin", CHECKER.HANDOFF]
+        self.handoff(names)
+        path.write_bytes(b"dependency==1\r\n")
+        self.write(CHECKER.HANDOFF, (self.root / CHECKER.HANDOFF).read_text() + "\nUpdated resume details.\n")
+        self.assertEqual(CHECKER.check_handoff(self.root, names), [])
+        binary.write_bytes(b"\x00\n")
+        self.assertIn("stale", CHECKER.check_handoff(self.root, names)[0])
+
+    def test_handoff_missing_duplicate_blocks_and_empty_note_rejected(self):
+        self.assertIn("missing", CHECKER.check_handoff(self.root, [])[0])
+        self.handoff([])
+        text = (self.root / CHECKER.HANDOFF).read_text()
+        for note in ("", "   ", "two\nlines"):
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                CHECKER.refresh_handoff(text, "unused", 0, note)
+        self.write(CHECKER.HANDOFF, text + text)
+        self.assertIn("exactly one", CHECKER.check_handoff(self.root, [])[0])
+
+    def test_handoff_rejects_paths_outside_repo_before_reading(self):
+        with self.assertRaisesRegex(ValueError, "outside"):
+            CHECKER.source_snapshot(self.root, ["../outside.bin"])
+
+    def test_main_repository_check_requires_handoff(self):
+        self.write("source.py", "value = 1\n")
+        names = ["source.py", CHECKER.HANDOFF]
+        with patch.object(CHECKER, "repository_paths", return_value=names):
+            self.assertTrue(CHECKER.check(self.root)[1])
+            self.handoff(names)
+            self.assertEqual(CHECKER.check(self.root)[1], [])
 
 
 if __name__ == "__main__":

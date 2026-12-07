@@ -18,6 +18,7 @@ observations. The readiness command remains B08 work.
 
 ## Start here
 
+- [Current state and resume handoff](CURRENT-STATE.md): read first after cloning or resuming; maintained with every change set.
 - [Implementation handoff](EWT-Implementation-Handoff.md): source specification.
 - [Build plan](docs/BUILD-PLAN.md): ordered work packages, dependencies and exit gates.
 - [Decisions and open inputs](docs/DECISIONS.md): defaults, limits and when input is needed.
@@ -49,6 +50,10 @@ toolkit in this repository; adopt and configure it separately in each consuming 
 Keep each commit focused on one reviewable work package or a coherent part of it.
 Run the applicable checks before committing and record the result. Push passing,
 coherent checkpoints at milestone boundaries and before handing work off.
+Update the current-state handoff with every change set, then run
+`python scripts/update_handoff.py --note "Describe the change and resume impact"`
+after final source edits. The existing repository check rejects an absent or stale
+source snapshot; see the handoff for the full maintenance/resume procedure.
 
 The operator authorized commits and sensible pushes for this repository in the
 preparation request. This does not grant remote actions to future toolkit users

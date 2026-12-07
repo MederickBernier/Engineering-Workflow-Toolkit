@@ -182,3 +182,23 @@ distribution/license and future integrations remain scoped inputs for their stag
   fingerprint and never satisfy candidate gates. Source core-test timeout grows
   from 300 to 900 seconds for the expanded real-process/disposable-repo suite;
   no tests, required checks or outcome gates are removed or weakened.
+
+## Maintained resume handoff
+
+The operator requested a current-state document that survives cloning and remains
+updated whenever the repository changes. CURRENT-STATE.md is the first resume
+entry point, linked from AGENTS.md/README. It records the current milestone,
+setup, executed versus historical checks, constraints, missing local run data and
+next work; the original implementation handoff stays unchanged as the specification.
+Source policy includes this exact handoff path as an edit root so authorized source
+tickets can include its required maintenance in their reviewed contract scope.
+
+Every change set must review/update that prose and refresh its source acknowledgement
+with a meaningful note. The existing required repository check rejects a missing or
+stale snapshot of Git-listed source contents. The digest excludes the handoff itself,
+ignored local data and Git metadata; UTF-8 text without NUL bytes normalizes line
+endings for clone portability, while binary payloads keep exact bytes. A helper
+refreshes only the acknowledgement and atomically replaces the reviewed document.
+This detects unacknowledged changes, not false prose or new host authority; no
+background writer or Git hook is installed. Commit the handoff with its source
+changes and recheck before delivery. B08 remains the next implementation milestone.

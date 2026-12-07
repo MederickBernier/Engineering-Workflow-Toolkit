@@ -3,6 +3,8 @@
 Prepared 2026-12-06 from the v0.1 implementation handoff. The supplied specification
 defines the target; this plan sequences implementation without treating examples
 as executed work or grants. Check off work only with an inspectable result.
+For current checkout/setup context and the exact resume step, read
+[CURRENT-STATE.md](../CURRENT-STATE.md) first and maintain it with every change set.
 
 ## Current position
 

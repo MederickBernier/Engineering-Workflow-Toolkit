@@ -3,11 +3,20 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 import re
 import subprocess
 import sys
 import unicodedata
+
+HANDOFF = "CURRENT-STATE.md"
+SNAPSHOT = re.compile(
+    r"<!-- source-snapshot:start -->\n"
+    r"Source snapshot: (pending|sha256:[0-9a-f]{64})\n"
+    r"Source files: ([0-9]+)\n"
+    r"Latest change: ([^\n]+)\n"
+    r"<!-- source-snapshot:end -->")
 
 
 def unique_object(pairs):
@@ -88,10 +97,64 @@ def repository_paths(root):
     return sorted(set(raw.decode("utf-8").split("\0")) - {""})
 
 
+def source_snapshot(root, names=None):
+    """Portable content acknowledgement, independent of HEAD/commit metadata."""
+    manifest = []
+    for name in sorted(set(repository_paths(root) if names is None else names)):
+        if name == HANDOFF:
+            continue  # A document cannot contain its own content digest.
+        path = root / name
+        if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f"cannot fingerprint aliased/outside source: {name}")
+        if not path.exists():
+            continue  # A tracked deletion and its committed removal hash alike.
+        if not path.is_file():
+            raise ValueError(f"cannot fingerprint non-regular source: {name}")
+        raw = path.read_bytes()
+        if b"\0" not in raw:
+            try:
+                # UTF-8 text, including extensionless files and dependency locks.
+                raw = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")
+            except UnicodeDecodeError:
+                pass  # Binary/non-UTF-8 payloads retain their exact bytes.
+        manifest.append([name, hashlib.sha256(raw).hexdigest()])
+    encoded = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return "sha256:" + hashlib.sha256(encoded).hexdigest(), len(manifest)
+
+
+def refresh_handoff(text, snapshot, count, note):
+    if not isinstance(note, str) or not note.strip() or "\n" in note or "\r" in note:
+        raise ValueError("provide a nonempty one-line change/resume-impact note")
+    matches = list(SNAPSHOT.finditer(text))
+    if len(matches) != 1:
+        raise ValueError("handoff needs exactly one supported source-snapshot block")
+    block = ("<!-- source-snapshot:start -->\n"
+             f"Source snapshot: {snapshot}\nSource files: {count}\n"
+             f"Latest change: {note.strip()}\n<!-- source-snapshot:end -->")
+    match = matches[0]
+    return text[:match.start()] + block + text[match.end():]
+
+
+def check_handoff(root, names=None):
+    path = root / HANDOFF
+    if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+        return [f"{HANDOFF}: missing or unsafe resume handoff"]
+    matches = list(SNAPSHOT.finditer(path.read_text(encoding="utf-8")))
+    if len(matches) != 1:
+        return [f"{HANDOFF}: expected exactly one source-snapshot block"]
+    snapshot, count = source_snapshot(root, names)
+    match = matches[0]
+    if match[1] != snapshot or int(match[2]) != count or not match[3].strip():
+        return [f"{HANDOFF}: stale source snapshot; review/update resume details, then run "
+                'python scripts/update_handoff.py --note "Describe the change and resume impact"']
+    return []
+
+
 def check(root):
     errors = []
     checked = 0
-    for name in repository_paths(root):
+    names = repository_paths(root)
+    for name in names:
         path = root / name
         if path.suffix not in {".md", ".json", ".py", ".txt"}:
             continue
@@ -112,6 +175,10 @@ def check(root):
             checked += 1
         except (OSError, ValueError) as exc:
             errors.append(f"{name}: {exc}")
+    try:
+        errors.extend(check_handoff(root, names))
+    except (OSError, ValueError) as exc:
+        errors.append(f"{HANDOFF}: {exc}")
     return checked, errors
 
 
@@ -126,6 +193,7 @@ def main():
         print("\n".join(errors), file=sys.stderr)
         return 1
     print(f"PASS: {checked} repository text assets; strict JSON, local Markdown links and whitespace.")
+    print(f"PASS: {HANDOFF} acknowledges the current source snapshot.")
     print("LIMIT: no JSON Schema, EWT transition/readiness, external URL or native skill validation.")
     return 0
 
