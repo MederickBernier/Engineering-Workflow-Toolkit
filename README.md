@@ -4,16 +4,16 @@ EWT turns a ticket and an existing repository into a verified, reviewable change
 package. It records decisions, scope, checks and checkpoints so work can resume in
 a fresh session. Consequential decisions remain with the appropriate human.
 
-**Status: MVP 1 delivered; MVP 2 validator/identity core complete (EWT-B05).**
+**Status: MVP 1 delivered; MVP 2 validation and guarded checkpoints complete (EWT-B06).**
 The [portable runbook](.engineering/RUNBOOK.md), three templates, five skill files
 and [operator walkthroughs](.engineering/README.md#start-walkthrough-with-pasted-ticket-text)
 are available, along with the [confirmed source policy](docs/POLICY-ADOPTION.md)
-and complete synthetic fixture materials. Fifteen labeled dry runs passed; no
-complete live workflow or automated enforcement was exercised. See the
+and complete synthetic fixture materials. B04 passed fifteen labeled dry runs;
+it exercised no complete live workflow or automated enforcement. See the
 [adoption guide and first-ticket invocation](docs/ADOPTION.md).
 Native skill discovery depends on the host; the portable entry works from text.
-The [local CLI](.engineering/tools/README.md) now provides read-only `validate`.
-Checkpoint writing, verification execution and the explicit readiness command
+The [local CLI](.engineering/tools/README.md) provides `validate`, guarded
+`checkpoint` and explicit `recover-lock`. Verification execution and the readiness command
 remain later MVP 2 work.
 
 ## Start here
@@ -28,6 +28,7 @@ remain later MVP 2 work.
 - [Policy and fixture results](docs/B03-RESULTS.md): B03 checks and manual schema review.
 - [MVP 1 exercise results](docs/B04-RESULTS.md): fifteen dry runs, actual observations and limits.
 - [Validator implementation results](docs/B05-RESULTS.md): actual core tests, schema validation and limits.
+- [Checkpoint implementation results](docs/B06-RESULTS.md): guarded writes, process contention and recovery checks.
 - [Prepared contracts and fixtures](.engineering/README.md): versioned preparation assets.
 
 ## Delivery sequence
@@ -39,7 +40,7 @@ remain later MVP 2 work.
 3. **Pilot:** ten real tickets with intervention, correctness, review and effort metrics.
    Expand packaging or integrations only when the results justify them.
 
-The next work item is **EWT-B06**, guarded checkpoints and recovery. Build this
+The next work item is **EWT-B07**, bounded verification and evidence capture. Build this
 toolkit in this repository; adopt and configure it separately in each consuming repository.
 
 ## Development workflow

@@ -20,12 +20,14 @@ as executed work or grants. Check off work only with an inspectable result.
   Zero complete EWT scenarios were executed; no automated enforcement is claimed.
 - [x] EWT-B05: read-only validate CLI, schema/semantic checks and identity core;
   see [actual checks and limits](B05-RESULTS.md).
+- [x] EWT-B06: guarded checkpoints, transition/history gates and explicit recovery;
+  see [actual checks and limits](B06-RESULTS.md).
 - [ ] MVP 2: local enforcement implemented and tested (EWT-B05 through EWT-B09).
 - [ ] Pilot: ten real tickets evaluated (EWT-B10).
 
 The repository began with no commits and only the handoff. At that point there
 was no language, test command, CI, application code or review configuration to preserve.
-B03 added source structural checks; B05 added the read-only validator and core tests.
+B03 added source structural checks; B05/B06 added the validator, guarded writer and core tests.
 The existing branch is `master`; the configured origin is
 `https://github.com/MederickBernier/Engineering-Workflow-Toolkit.git`.
 The initial remote inspection returned no refs. Source code and consumer adoption
@@ -148,7 +150,7 @@ Push the coherent passing MVP 1 milestone. Stop here if only MVP 1 is authorized
 
 MVP 2 entered scope on the operator's next-stage request after B04. B05 uses
 Python 3.13.3 on Windows with isolated pinned validation dependencies. Remaining
-commands follow in B06–B09; no other platform support is claimed yet.
+commands follow in B07–B09; no other platform support is claimed yet.
 
 ### EWT-B05 — Build the validator and identity core
 
@@ -244,4 +246,4 @@ their failure modes. Record exact outcomes and execution versus simulation in
 the acceptance matrix. Source checks now run with `python scripts/check_repository.py`
 and `python -m unittest discover -s scripts/tests -p 'test_*.py' -v`; no application
 runtime is present. B05 adds `.\.venv\Scripts\python.exe .engineering/tools/run_tests.py`
-as the mandatory core check; the local CLI currently exposes validate only.
+as the mandatory core check; the local CLI exposes validate, checkpoint and recover-lock.

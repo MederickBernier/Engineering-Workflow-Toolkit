@@ -119,3 +119,31 @@ distribution/license and future integrations remain scoped inputs for their stag
 - Source policy now includes tools and a mandatory core-tests check with a 300-second
   timeout. This supports the newly authorized source implementation and strengthens
   its checks; it supplies no automatic grants to future ticket subjects.
+
+## B06 implementation decisions
+
+- The operator's next-stage request authorizes the guarded writer and recovery work.
+  Commands retain the original four schemas unchanged; control decisions and the
+  commit journal are auxiliary v0.1.0 records described in
+  [machine conventions](../.engineering/tools/RECORDS.md#guarded-writer-control-records).
+- A persistent run-local lock inode uses a nonblocking OS kernel lock. Controlled
+  failures release the marker; abrupt exits require an explicit scope-owner decision
+  bound to current state and marker digest. Recovery never deletes a lock or steals
+  a live writer. This avoids treating PID reuse, age or marker absence as authority.
+- Immutable journal envelopes precede atomic state replacement. State is the commit
+  pointer; unreferenced entries and failed temporary files survive for reconciliation.
+  The next sequence increments once, and a stale retry cannot replay a committed step.
+  This serializes cooperating CLI writers, not arbitrary filesystem actors; no
+  cross-file power-loss transaction or tamper-proof authority store is claimed.
+- Existing manual nonzero runs need explicit reviewed adoption bound to their valid
+  current bundle. Adoption anchors history without claiming earlier guarded actions.
+  Logical writer/context and Git base remain fixed; changing either needs a new run.
+- Forward transitions enforce plan, verification and review gates; final acceptance
+  is only from ready with the same subjects. Cancellation and risk downgrades need
+  explicit retained controls. Prior checks/reviews/approvals and resolved decisions
+  cannot be rewritten, and immutable referenced local sources/logs are preserved.
+- A T4 pre-batch receipt binds the exact approved subject and current inputs. Closing
+  the batch may record intended output changes; later gates retain the historical
+  input binding and require the latest grant still to approve it. Further batches
+  need current subjects/grants. The tool does not authenticate sources or execute
+  product effects. B07 will add bounded command execution and evidence capture.

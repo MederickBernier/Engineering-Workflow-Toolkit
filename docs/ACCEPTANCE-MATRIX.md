@@ -15,8 +15,11 @@ live approvals. Windows and Unix results must be attributed separately.
 B05 adds automated unit coverage for schemas/duplicates/references, record invariants,
 scope and identity freshness, equivalent grants, named checkpoint inputs and latest
 check/review/finding selection. [B05 results](B05-RESULTS.md) separate those tests
-from complete workflow scenarios. EWT-13 concurrency/retry and the full MVP 2 case
-gate remain pending; no B04 dry-run status is upgraded to a complete execution here.
+from complete workflow scenarios. [B06 results](B06-RESULTS.md) add actual Windows
+two-process contention, before/after-replacement crashes, explicit stale-marker
+recovery, append history and transition gates. These exercise EWT-13's local writer
+boundary; the full MVP 2 case/platform gate remains pending. No B04 dry-run status
+is upgraded to a complete EWT scenario execution here.
 
 | Case | B04 status | Scenario and required observation | MVP 1 evidence to prepare | MVP 2 coverage | Build items |
 |---|---|---|---|---|---|

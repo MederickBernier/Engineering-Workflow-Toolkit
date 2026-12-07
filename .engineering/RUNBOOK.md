@@ -7,15 +7,15 @@ applicable repository instructions. The five skill entry points link here.
 **Installation status:** this runbook, its templates and repository-local skill
 files are available. This source repository has a confirmed policy and synthetic
 fixture materials; B04 completed the specified manual/dry-run MVP 1 delivery gate.
-No complete live ticket, independent review or automated enforcement was exercised.
+B04 exercised no complete live ticket, independent review or automated enforcement.
 Every adopting repository needs its own valid active policy; without one, only
 permitted read-only discovery and blocker checkpointing may proceed through EWT.
 The mapper policy and records are synthetic examples, never live authority.
 
-B05 adds an optional [local validator](tools/README.md) and formalizes
-[machine provenance/snapshot conventions](tools/RECORDS.md). It reads and validates
-current records; it does not write state, execute checks, authenticate sources or
-grant permission. Manual checkpoint ownership remains necessary until B06.
+B05/B06 add the [local validator and guarded checkpoint writer](tools/README.md)
+with [machine provenance/snapshot conventions](tools/RECORDS.md). The writer enforces
+sequence, transition and append-history rules for managed checkpoints. Host/operator
+ownership and authentic sources remain necessary; verify/ready commands follow later.
 
 ## 1. Entry and authority
 
@@ -121,6 +121,14 @@ python -c "import os; os.replace('.engineering/runs/ewt-2049-01/state.next.json'
 
 Use `python3` on Unix when that is the configured interpreter. The command only
 replaces files; it does not validate content, scope, ownership or sequence.
+
+For B06 managed runs, use the [guarded writer](tools/README.md#guarded-checkpoints)
+instead of the manual replacement example. Keep the proposal's old sequence/time;
+checkpoint assigns both on success. Establish the initial sequence-zero baseline
+before staging incompatible phase artifacts. Existing nonzero manual records need
+an explicit reviewed adoption decision. Do not bypass managed history with direct
+state replacement. An unclean writer marker requires
+[explicit recovery](tools/README.md#recovery), never lock-file deletion.
 
 ## 3. Classification and decisions
 

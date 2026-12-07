@@ -29,6 +29,7 @@ An example of the auxiliary shape (substitute actual identities and existing pat
   "writer_context": "implementation-session-a",
   "instruction_paths": ["AGENTS.md"],
   "verification_inputs": ["tests/test_example.py"],
+  "active_checkpoint": null,
   "snapshots": {
     "start": "snapshots/start-01.json",
     "plan": "snapshots/plan-01.json",
@@ -121,6 +122,70 @@ Checks/reviews/approvals remain in append order. Use latest matching check attem
 required-mode verdicts and gate/subject/digest outcomes, including later failure,
 denial or revocation. Baseline evidence never satisfies candidate criteria. Historical
 observations keep their original subjects; do not rewrite them to look current.
-Only the future guarded checkpoint writer can enforce append history and prior-state
-transitions. B05 validates records on disk and current declared identities; it does
-not prove a past action followed a gate or that ACCEPTED transitioned from READY.
+The B06 guarded writer enforces append history and transitions for its committed
+chain. An adopted manual baseline does not prove prior action ordering. Neither
+validation nor a local journal authenticates the underlying human/host sources.
+
+## Guarded writer control records
+
+All paths below are relative to the run. Control files must be retained unchanged,
+outside mutable canonical records and control storage. Example shape for a reviewed
+cancellation (replace all illustrative values with actual source-bound values):
+
+```json
+{
+  "schema_version": "0.1.0",
+  "run_id": "ewt-example-01",
+  "sequence": 4,
+  "state_digest": "sha256:<canonical-current-state-hex>",
+  "action": "cancel",
+  "actor": "configured-decision-owner",
+  "at": "2026-12-06T18:00:00Z",
+  "origin": "Retained original operator decision reference",
+  "reason": "The operator explicitly cancelled this run."
+}
+```
+
+These exact fields are required; unknown keys are rejected. Actor holds policy's
+decision role for cancel and scope role for the other controls. Time is UTC, no
+earlier than the current state and no later than the operation. Bind state_digest
+using `ewt.records.digest` on parsed current state. This is retained provenance,
+not a prompt to manufacture permission or infer actor identity from Git.
+
+| Action | Additional exact fields | CLI use |
+|---|---|---|
+| cancel | None | checkpoint `--decision <file>` with proposed CANCELLED. |
+| risk-downgrade | from_tier, to_tier | checkpoint `--decision <file>` for a lower tier; revise contract/plan subjects consistently. |
+| adopt-current | bundle_digest | checkpoint `--adopt-current <file>` for a valid unmanaged nonzero baseline. |
+| recover-lock | lock_digest | recover-lock with the same expected marker digest. |
+
+For adoption, validate with `RunValidator(repo, run_id, managed=False)`, then compute
+`digest(ewt.checkpoint.bundle(validator))` after validation succeeds. Review that
+exact bundle, including retained references, before recording the decision. Initial
+sequence zero is anchored automatically and needs no adoption control. Adoption
+does not reset sequence or reinterpret previous manual actions as guarded work.
+
+State.json is the commit pointer. `.ewt/checkpoints/<sequence>-<state-hash>.json`
+contains version 0.1.0, the state/policy/contract/evidence/context/artifact-hash
+bundle, previous envelope file/digest, optional control decision copy/hash, and
+checkpoint gate receipts. Referenced local snapshots, sources, ticket and logs are
+immutable. Canonical working contract/evidence/context/Markdown files may evolve;
+their committed content identities are retained in the journal. The writer compares
+history against the previous committed bundle even when working artifacts already
+describe the proposal. Unreferenced files are preserved but establish no evidence.
+This is a consistency chain, not a signed or tamper-proof authority store.
+
+T4 pre-batch implementation requires context.active_checkpoint naming one declared
+checkpoint. Its current subject, input identities and latest approval must pass
+before a guarded implement/IN_PROGRESS entry records a receipt. Perform only that
+authorized batch, then save its new candidate under a new snapshot path and set
+active_checkpoint to null to close the batch. Repeat with a fresh subject/grant
+for further batches. Before verification, every declared checkpoint needs a
+committed receipt for the same plan and subject, plus a still-approved latest grant.
+Historical pre-batch inputs may differ from intended output bytes; the receipt
+retains the pre-action binding. A receipt cannot authorize another batch with
+changed inputs or action, and cannot prove that a direct host action followed it.
+
+Recovery audits under `.ewt/recovery/` retain the old marker bytes in hex, its
+digest, state digest and recovery decision. They clear only an unclean marker after
+the kernel lock is acquired. Temporary/orphan files are never swept automatically.
