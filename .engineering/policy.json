@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "edit_roots": [
+    "README.md", "docs", "scripts", ".agents/skills",
+    ".engineering/README.md", ".engineering/RUNBOOK.md",
+    ".engineering/schemas", ".engineering/templates",
+    ".engineering/fixtures", ".engineering/runs"
+  ],
+  "approvers": {
+    "decision": ["repository-operator"],
+    "plan": ["repository-operator"],
+    "checkpoint": ["repository-operator"],
+    "scope": ["repository-operator"],
+    "verification": ["repository-operator"],
+    "final": ["repository-operator"]
+  },
+  "max_remediation_cycles": 3,
+  "checks": {
+    "diff-check": {
+      "argv": ["git", "diff", "--check", "HEAD"],
+      "cwd": ".", "timeout_seconds": 30, "requires_tests": false
+    },
+    "repository-check": {
+      "argv": ["python", "scripts/check_repository.py"],
+      "cwd": ".", "timeout_seconds": 60, "requires_tests": false
+    },
+    "repository-check-tests": {
+      "argv": ["python", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py", "-v"],
+      "cwd": ".", "timeout_seconds": 120, "requires_tests": true
+    }
+  },
+  "tiers": {
+    "T1": {"plan_approval": "policy", "review": "self", "final_acceptance": "policy", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]},
+    "T2": {"plan_approval": "policy", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]},
+    "T3": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]},
+    "T4": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]}
+  }
+}

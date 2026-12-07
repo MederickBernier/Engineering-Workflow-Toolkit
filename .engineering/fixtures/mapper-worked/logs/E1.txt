@@ -1,0 +1,18 @@
+SYNTHETIC MOCK OUTPUT; no command executed, not live verification evidence.
+Planned argv: python -m unittest discover -s tests -p test_mapper.py
+Hypothetical cwd: .
+Mock start: 2026-01-15T15:00:00Z
+Mock end: 2026-01-15T15:00:02Z
+Illustrative candidate: sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+test_feed_only ... ok
+test_mixed_event ... ok
+test_invalid_feed ... ok
+test_mixed_invalid_feed ... ok
+test_water_only ... ok
+test_empty_event ... ok
+test_unsupported_slot ... ok
+test_zero_feed ... ok
+Ran 8 tests in 2.000s
+OK
+Mock exit_code: 0
+Mock counts: passed=8 failed=0 skipped=0

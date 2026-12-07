@@ -12,12 +12,15 @@ as executed work or grants. Check off work only with an inspectable result.
   [verification and limits](B01-RESULTS.md).
 - [x] EWT-B02: add five skill entry points and portable operator walkthroughs; see
   [verification and limits](B02-RESULTS.md).
+- [x] EWT-B03: confirm source policy, add real checks and complete mock fixture
+  materials; see [verification and limits](B03-RESULTS.md).
 - [ ] MVP 1: workflow installed and exercised (EWT-B01 through EWT-B04).
 - [ ] MVP 2: local enforcement implemented and tested (EWT-B05 through EWT-B09).
 - [ ] Pilot: ten real tickets evaluated (EWT-B10).
 
-The repository began with no commits and only the handoff. There is no existing
-language, test command, CI, application code or review configuration to preserve.
+The repository began with no commits and only the handoff. At that point there
+was no language, test command, CI, application code or review configuration to preserve.
+B03 added source-repository structural checks and their unittest suite; no EWT CLI exists.
 The existing branch is `master`; the configured origin is
 `https://github.com/MederickBernier/Engineering-Workflow-Toolkit.git`.
 The initial remote inspection returned no refs. Source code and consumer adoption
@@ -233,4 +236,6 @@ rejection. Preserve user changes and never force a history rewrite.
 Documentation changes need link/content and whitespace checks. Contract changes
 need schema plus semantic fixture review. CLI boundaries need behavior tests for
 their failure modes. Record exact outcomes and execution versus simulation in
-the acceptance matrix. There is no existing application test suite to run today.
+the acceptance matrix. Source checks now run with `python scripts/check_repository.py`
+and `python -m unittest discover -s scripts/tests -p 'test_*.py' -v`; no application
+runtime or EWT command suite is present yet.

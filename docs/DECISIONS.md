@@ -53,8 +53,8 @@ action; reuse existing authorized facts and ask only when the missing input matt
 5. **Safe command launchers and process cleanup.** Specify explicit configuration
    for repository-required launchers without silently adding unknown policy
    fields. Define Windows and Unix timeout/child-process behavior and test it.
-6. **Fixture completeness.** The provided mapper records refer to ticket, logs,
-   plan and reviewer artifacts that are not supplied. Their illustrative digests
+6. **Fixture completeness.** The original mapper records referred to ticket, logs,
+   plan and reviewer artifacts not supplied in the handoff. Their illustrative digests
    cannot pass a live readiness check. Complete labeled fixture artifacts or use
    a disposable repo with real observed identities in EWT-B03/B04.
 7. **Initial Git history.** Consumer runs need a usable recorded base revision.
@@ -76,3 +76,23 @@ open in their planned work items. No supplied schema was changed for B01.
 
 Resolve ordinary internal conventions as recorded A1 choices. Escalate decisions
 that alter public formats, authority or behavior with the exact proposed change.
+
+## B03 resolutions for this source repository
+
+- O01: the current operator explicitly confirmed all six roles under
+  `repository-operator` and standard tier gates. Exact answer/provenance are in
+  [POLICY-ADOPTION.md](POLICY-ADOPTION.md#owner-confirmation). Git authorship was not
+  used as evidence of authority. This does not approve future run subjects.
+- O02: the concrete policy supplies actual roots and three commands: Git diff
+  whitespace, the repository structural check, and its unittest suite. They ran
+  successfully on the current Windows environment. New runtime behavior needs
+  additional appropriate checks through the owner's process.
+- O04: use the handoff's manual schema-review fallback for MVP 1, recorded in
+  [SCHEMA-REVIEW.md](SCHEMA-REVIEW.md). No validator/dependency or new supported
+  platform range was chosen; proper validation remains MVP 2 work.
+- Contract question 6: complete labeled mock context, decision, plan, diff, log,
+  review and delivery artifacts now resolve through the fixture layout. Original
+  illustrative identities remain unchanged and cannot establish live readiness.
+
+Consumer role/check/retention mappings, actual independent reviewers per T2+ run,
+distribution/license and future integrations remain scoped inputs for their stages.

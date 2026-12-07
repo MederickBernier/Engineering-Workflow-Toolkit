@@ -1,0 +1,28 @@
+{
+  "kind": "synthetic-fixture-layout-not-a-live-run",
+  "artifact_paths_relative_to": ".engineering/fixtures",
+  "run_files": {
+    "policy.json": "mapper-policy.json",
+    "contract.json": "mapper-contract.json",
+    "state.json": "mapper-state.json",
+    "evidence.json": "mapper-evidence.json",
+    "ticket.md": "mapper-worked/ticket.md",
+    "discovery.md": "mapper-worked/discovery.md",
+    "plan.md": "mapper-worked/plan.md",
+    "review-packet.md": "mapper-worked/review-packet.md",
+    "delivery.md": "mapper-worked/delivery.md",
+    "pr-draft.md": "mapper-worked/pr-draft.md",
+    "candidate.diff": "mapper-worked/candidate.diff",
+    "logs/E1.txt": "mapper-worked/logs/E1.txt"
+  },
+  "fixture_sources": {
+    "fixture:decision-D1": "mapper-worked/decision-D1.md",
+    "fixture:review-R1": "mapper-worked/review-R1.md",
+    "fixture:mapper-policy.json#/tiers/T2": "mapper-policy.json#/tiers/T2"
+  },
+  "repo_sources": {
+    "repo:src/mapper/feed.py": "mapper-worked/repository-context.md#mapper-before-the-change",
+    "repo:tests/test_mapper.py": "mapper-worked/repository-context.md#test-contract"
+  },
+  "identity_status": "Illustrative base and aaaa/bbbb digests; never recomputed identities or live readiness evidence."
+}

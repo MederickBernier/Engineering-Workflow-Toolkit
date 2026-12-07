@@ -5,10 +5,11 @@ skills are unavailable. Read the [handoff](../EWT-Implementation-Handoff.md) and
 applicable repository instructions. The five skill entry points link here.
 
 **Installation status:** this runbook, its templates and repository-local skill
-files are available. Policy and fixture exercises are later MVP 1 work. With no
-valid active policy,
-only permitted read-only discovery and blocker checkpointing may proceed through
-EWT. The mapper policy and records are synthetic examples, never live authority.
+files are available. This source repository has a confirmed policy and synthetic
+fixture materials; B04 exercises remain before claiming live-ticket readiness.
+Every adopting repository needs its own valid active policy; without one, only
+permitted read-only discovery and blocker checkpointing may proceed through EWT.
+The mapper policy and records are synthetic examples, never live authority.
 
 ## 1. Entry and authority
 

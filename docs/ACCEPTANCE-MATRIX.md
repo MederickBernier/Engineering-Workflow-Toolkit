@@ -3,7 +3,8 @@
 Source: handoff section 10. **All workflow cases below are NOT RUN.** Preparation
 checks in `PREPARATION.md`, the [B01 content self-check](B01-RESULTS.md#content-self-check)
 and the [B02 content self-check](B02-RESULTS.md#content-self-check)
-do not count as workflow execution. Replace status only
+and [B03 preparation checks](B03-RESULTS.md#checks-and-outcomes) do not count as
+workflow execution. Replace status only
 when a report identifies the actual setup, steps, effects, transitions, decisions,
 expected result, observed result and artifact references.
 

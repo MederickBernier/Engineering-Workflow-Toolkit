@@ -1,0 +1,26 @@
+--- a/src/mapper/feed.py
++++ b/src/mapper/feed.py
+@@ -1,4 +1,9 @@
+ def map_event(slots):
+-    if any(slot["type"] != "feed" for slot in slots):
+-        raise ValueError("unsupported slot")
+-    return [validate_feed(slot) for slot in slots]
++    output = []
++    for slot in slots:
++        if slot["type"] == "reserved_water":
++            continue
++        if slot["type"] != "feed":
++            raise ValueError("unsupported slot")
++        output.append(validate_feed(slot))
++    return output
+--- a/tests/test_mapper.py
++++ b/tests/test_mapper.py
+@@ -1,2 +1,8 @@
+ def test_feed_only():
+     assert map_event([feed(2)]) == [feed(2)]
++
++def test_mixed_event():
++    assert map_event([feed(2), reserved_water(7)]) == [feed(2)]
++
++def test_mixed_invalid_feed():
++    assert_rejected([feed(-1), reserved_water(7)])

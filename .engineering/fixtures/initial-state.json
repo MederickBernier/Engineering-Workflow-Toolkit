@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "ewt-2049-01",
+  "ticket_id": "2049",
+  "sequence": 0,
+  "updated_at": "2026-01-15T14:00:00Z",
+  "status": "IN_PROGRESS",
+  "current_phase": "intake",
+  "completed_phases": [],
+  "tier": null,
+  "base_revision": null,
+  "plan_digest": null,
+  "candidate": null,
+  "decisions": [],
+  "approvals": [],
+  "remediation_cycles": 0,
+  "blocker": null
+}
