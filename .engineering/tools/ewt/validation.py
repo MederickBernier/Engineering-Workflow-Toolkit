@@ -1,6 +1,8 @@
 """Record invariants. Validating a record does not authenticate its human sources."""
 
 from datetime import datetime
+import copy
+from pathlib import Path
 import re
 
 from jsonschema import Draft202012Validator
@@ -9,7 +11,7 @@ from .errors import InvalidInput
 from .identity import (applicable_instructions, candidate_snapshot, index, plan_snapshot,
                        validate_base, validate_repository, working_identity)
 from .paths import normalized, pointer, reference, safe_path, within
-from .records import digest, load_json, read_record
+from .records import digest, load_json, read_record, schema_errors
 
 PHASES = ["intake", "discovery", "impact", "plan", "implement", "verify", "review", "delivery"]
 RUN_ID = re.compile(r"ewt-[a-z0-9][a-z0-9-]{0,62}")
@@ -22,6 +24,7 @@ CONTEXT_SCHEMA = {
         "writer_context": {"type": "string", "minLength": 1},
         "instruction_paths": {"type": "array", "uniqueItems": True, "items": {"type": "string"}},
         "verification_inputs": {"type": "array", "uniqueItems": True, "items": {"type": "string"}},
+        "active_checkpoint": {"type": ["string", "null"]},
         "snapshots": {
             "type": "object", "additionalProperties": False,
             "properties": {
@@ -66,15 +69,23 @@ def open_findings(reviews, required_mode):
 
 
 class RunValidator:
-    def __init__(self, repo, run_id):
-        self.repo = repo.resolve()
+    def __init__(self, repo, run_id, *, state_override=None, managed=True, history_entry=None):
+        self.repo = Path(repo).resolve()
         validate_repository(self.repo)
         if not RUN_ID.fullmatch(run_id):
             raise InvalidInput("run_id: expected ewt- plus 1–63 lowercase letters/digits/hyphens")
         self.run = safe_path(self.repo, f".engineering/runs/{run_id}", must_exist=True)
         if not self.run.is_dir():
             raise InvalidInput("run path must be a directory")
-        self.state = read_record(safe_path(self.run, "state.json", must_exist=True), "state")
+        if state_override is None:
+            self.state = read_record(safe_path(self.run, "state.json", must_exist=True), "state")
+        else:
+            errors = schema_errors(state_override, "state")
+            if errors:
+                raise InvalidInput("proposed state: " + "; ".join(errors))
+            self.state = copy.deepcopy(state_override)
+        self.managed = managed and state_override is None
+        self.history_entry = history_entry
         self.policy = read_record(safe_path(self.repo, ".engineering/policy.json", must_exist=True), "policy")
         self.contract = self.optional("contract.json", "contract")
         self.evidence = self.optional("evidence.json", "evidence")
@@ -402,17 +413,11 @@ class RunValidator:
                              source["reviewer_context"] != self.context.get("writer_context"),
                              location, "independent review needs distinct recorded reviewer/context provenance")
 
-    def check_ready_claim(self):
+    def check_verification_claim(self):
         state, contract, evidence = self.state, self.contract, self.evidence
-        if state["status"] not in ("READY_FOR_REVIEW", "ACCEPTED"):
-            return
-        self.require(state["current_phase"] == "delivery", "state.json/current_phase", "ready/accepted must be at delivery")
         if contract is None or evidence is None:
+            self.errors.append("verification gate requires contract and evidence")
             return
-        self.require(state["plan_digest"] is not None and state["candidate"] is not None,
-                     "state.json", "ready claims need plan and candidate")
-        plan = latest_approval(state, "plan", "implementation-plan", state["plan_digest"])
-        self.require(plan is not None and plan["outcome"] == "approved", "state.json/approvals", "no current approved plan")
         latest = latest_checks(evidence, state["candidate"])
         for check_id in required_checks(self.policy, contract):
             result = latest.get(check_id)
@@ -428,36 +433,48 @@ class RunValidator:
         for criterion in contract["criteria"]:
             current = [item for item in evidence["criteria"] if item["id"] == criterion["id"] and item["candidate"] == state["candidate"]]
             self.require(len(current) == 1 and current[0]["result"] == "satisfied", "evidence.json/criteria", f"criterion not satisfied: {criterion['id']}")
+
+    def check_review_claim(self):
+        state, contract, evidence = self.state, self.contract, self.evidence
+        if contract is None or evidence is None:
+            self.errors.append("review gate requires contract and evidence")
+            return
         mode = self.policy["tiers"][contract["tier"]]["review"]
         reviews = [item for item in evidence["reviews"] if item["candidate"] == state["candidate"] and item["mode"] == mode]
         self.require(bool(reviews) and reviews[-1]["verdict"] == "pass", "evidence.json/reviews", "latest required-mode review does not pass")
         self.require(not open_findings(evidence["reviews"], mode), "evidence.json/reviews", "unresolved blocking finding carried forward")
-        self.require(not any(item["blocking"] and item["resolution"] is None for item in state["decisions"]),
-                     "state.json/decisions", "unresolved blocking decision")
-        for name in ("delivery.md", "pr-draft.md"):
-            path = self.ref(name, name)
-            if path:
-                text = path.read_text(encoding="utf-8")
-                self.require(state["candidate"] is not None and state["candidate"] in text and
-                             state["plan_digest"] is not None and state["plan_digest"] in text,
-                             name, "output not tied to current candidate and plan")
+
+    def check_checkpoint_claims(self, checkpoint_ids=None, *, historical=True):
+        state, contract = self.state, self.contract
+        if contract is None:
+            self.errors.append("checkpoint gate requires contract")
+            return
         if contract["tier"] == "T4":
             paths = self.context.get("snapshots", {}).get("checkpoints", {})
             for checkpoint in contract["checkpoints"]:
+                if checkpoint_ids is not None and checkpoint["id"] not in checkpoint_ids:
+                    continue
                 path = self.ref(paths.get(checkpoint["id"], ""), "context.json/snapshots/checkpoints")
                 if path:
                     subject = load_json(path)
                     if not isinstance(subject, dict):
                         self.errors.append("checkpoint subject must be an object")
                         continue
+                    receipt = False
+                    if historical:
+                        from .journal import checkpoint_receipt, current_entry
+                        entry = self.history_entry
+                        if entry is None and self.managed:
+                            entry = current_entry(self.run, self.state)
+                        receipt = checkpoint_receipt(self.run, entry, checkpoint["id"], digest(subject), state["plan_digest"])
                     self.require(set(subject) == {"plan_digest", "checkpoint_id", "action", "inputs", "candidate"} and
                                  subject.get("plan_digest") == state["plan_digest"] and
                                  subject.get("checkpoint_id") == checkpoint["id"] and
                                  isinstance(subject.get("action"), str) and bool(subject["action"].strip()) and
                                  isinstance(subject.get("inputs"), list) and bool(subject["inputs"]) and
-                                 subject.get("candidate") in (None, state["candidate"]),
+                                 (receipt or subject.get("candidate") in (None, state["candidate"])),
                                  "context.json/snapshots/checkpoints", "checkpoint subject lacks plan/action/inputs")
-                    if isinstance(subject.get("inputs"), list):
+                    if isinstance(subject.get("inputs"), list) and not receipt:
                         names = set()
                         modes = index(self.repo)
                         for item in subject["inputs"]:
@@ -474,6 +491,30 @@ class RunValidator:
                                          "checkpoint/inputs", "checkpoint input changed")
                     grant = latest_approval(state, "checkpoint", "checkpoint:" + checkpoint["id"], digest(subject))
                     self.require(grant is not None and grant["outcome"] == "approved", "state.json/approvals", "named T4 checkpoint lacks current approval")
+
+    def check_ready_claim(self):
+        state, contract, evidence = self.state, self.contract, self.evidence
+        if state["status"] not in ("READY_FOR_REVIEW", "ACCEPTED"):
+            return
+        self.require(state["current_phase"] == "delivery", "state.json/current_phase", "ready/accepted must be at delivery")
+        if contract is None or evidence is None:
+            return
+        self.require(state["plan_digest"] is not None and state["candidate"] is not None,
+                     "state.json", "ready claims need plan and candidate")
+        plan = latest_approval(state, "plan", "implementation-plan", state["plan_digest"])
+        self.require(plan is not None and plan["outcome"] == "approved", "state.json/approvals", "no current approved plan")
+        self.check_verification_claim()
+        self.check_review_claim()
+        self.require(not any(item["blocking"] and item["resolution"] is None for item in state["decisions"]),
+                     "state.json/decisions", "unresolved blocking decision")
+        for name in ("delivery.md", "pr-draft.md"):
+            path = self.ref(name, name)
+            if path:
+                text = path.read_text(encoding="utf-8")
+                self.require(state["candidate"] is not None and state["candidate"] in text and
+                             state["plan_digest"] is not None and state["plan_digest"] in text,
+                             name, "output not tied to current candidate and plan")
+        self.check_checkpoint_claims()
         if state["status"] == "ACCEPTED":
             final = latest_approval(state, "final", "candidate", state["candidate"])
             self.require(final is not None and final["outcome"] == "approved", "state.json/approvals", "accepted claim lacks current final approval")
@@ -486,6 +527,14 @@ class RunValidator:
                 operation()
             except (InvalidInput, OSError, ValueError, TypeError, KeyError) as exc:
                 self.errors.append(f"{operation.__name__}: {exc}")
+        if self.managed and not self.errors:
+            from .journal import capture, check_managed
+            try:
+                actual = capture(self.repo, self.run, self.state, self.policy, self.contract,
+                                 self.evidence, self.context)
+                check_managed(self.repo, self.run, self.state, actual)
+            except (InvalidInput, OSError, ValueError, TypeError, KeyError) as exc:
+                self.errors.append(f"checkpoint journal: {exc}")
         return self.errors
 
 
