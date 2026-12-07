@@ -2,10 +2,11 @@
 
 This is the authoritative lifecycle for EWT v0.1. Follow it directly when native
 skills are unavailable. Read the [handoff](../EWT-Implementation-Handoff.md) and
-applicable repository instructions. Skill entry points will link here.
+applicable repository instructions. The five skill entry points link here.
 
-**Installation status:** this runbook and its templates are available. Policy,
-skills and fixture exercises are later MVP 1 work. With no valid active policy,
+**Installation status:** this runbook, its templates and repository-local skill
+files are available. Policy and fixture exercises are later MVP 1 work. With no
+valid active policy,
 only permitted read-only discovery and blocker checkpointing may proceed through
 EWT. The mapper policy and records are synthetic examples, never live authority.
 

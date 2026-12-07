@@ -10,6 +10,8 @@ as executed work or grants. Check off work only with an inspectable result.
   extract four schemas and four synthetic mapper records, and set Git hygiene.
 - [x] EWT-B01: author the portable runbook and three templates; see
   [verification and limits](B01-RESULTS.md).
+- [x] EWT-B02: add five skill entry points and portable operator walkthroughs; see
+  [verification and limits](B02-RESULTS.md).
 - [ ] MVP 1: workflow installed and exercised (EWT-B01 through EWT-B04).
 - [ ] MVP 2: local enforcement implemented and tested (EWT-B05 through EWT-B09).
 - [ ] Pilot: ten real tickets evaluated (EWT-B10).
