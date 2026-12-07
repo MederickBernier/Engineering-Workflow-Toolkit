@@ -1,5 +1,9 @@
 # MVP 1 schema and cross-record review
 
+Historical B03 manual review. B05 now runs full validation and format checks on
+the original records; see [current results](B05-RESULTS.md). The observations below
+describe the earlier manual fallback, not the current validator's availability.
+
 Reviewed 2026-12-06 by the implementing assistant as a manual self-check. This
 uses the handoff's MVP 1 fallback: **no full Draft 2020-12 validator was installed
 or run**. The repository checker checks JSON syntax only. The observations below

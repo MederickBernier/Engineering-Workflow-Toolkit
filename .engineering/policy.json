@@ -4,7 +4,7 @@
     "README.md", "docs", "scripts", ".agents/skills",
     ".engineering/README.md", ".engineering/RUNBOOK.md",
     ".engineering/schemas", ".engineering/templates",
-    ".engineering/fixtures", ".engineering/runs"
+    ".engineering/fixtures", ".engineering/runs", ".engineering/tools"
   ],
   "approvers": {
     "decision": ["repository-operator"],
@@ -27,12 +27,16 @@
     "repository-check-tests": {
       "argv": ["python", "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py", "-v"],
       "cwd": ".", "timeout_seconds": 120, "requires_tests": true
+    },
+    "core-tests": {
+      "argv": [".venv/Scripts/python.exe", ".engineering/tools/run_tests.py"],
+      "cwd": ".", "timeout_seconds": 300, "requires_tests": true
     }
   },
   "tiers": {
-    "T1": {"plan_approval": "policy", "review": "self", "final_acceptance": "policy", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]},
-    "T2": {"plan_approval": "policy", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]},
-    "T3": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]},
-    "T4": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests"]}
+    "T1": {"plan_approval": "policy", "review": "self", "final_acceptance": "policy", "required_checks": ["diff-check", "repository-check", "repository-check-tests", "core-tests"]},
+    "T2": {"plan_approval": "policy", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests", "core-tests"]},
+    "T3": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests", "core-tests"]},
+    "T4": {"plan_approval": "human", "review": "independent", "final_acceptance": "human", "required_checks": ["diff-check", "repository-check", "repository-check-tests", "core-tests"]}
   }
 }

@@ -12,6 +12,12 @@ MVP 2 needs automated or scripted coverage for deterministic boundaries, with
 reviewer responses and human decisions injected as inputs rather than fabricated
 live approvals. Windows and Unix results must be attributed separately.
 
+B05 adds automated unit coverage for schemas/duplicates/references, record invariants,
+scope and identity freshness, equivalent grants, named checkpoint inputs and latest
+check/review/finding selection. [B05 results](B05-RESULTS.md) separate those tests
+from complete workflow scenarios. EWT-13 concurrency/retry and the full MVP 2 case
+gate remain pending; no B04 dry-run status is upgraded to a complete execution here.
+
 | Case | B04 status | Scenario and required observation | MVP 1 evidence to prepare | MVP 2 coverage | Build items |
 |---|---|---|---|---|---|
 | EWT-01 | Dry-run PASS | Pasted T1 ticket completes locally with permitted policy acceptance; a bare ID without retrieval asks once. | Portable start transcript, records and local delivery. | Validate T1 gates and injected source availability. | B01, B02, B04, B08 |

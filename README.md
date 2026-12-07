@@ -4,7 +4,7 @@ EWT turns a ticket and an existing repository into a verified, reviewable change
 package. It records decisions, scope, checks and checkpoints so work can resume in
 a fresh session. Consequential decisions remain with the appropriate human.
 
-**Status: MVP 1 manual workflow delivery complete (EWT-B04).**
+**Status: MVP 1 delivered; MVP 2 validator/identity core complete (EWT-B05).**
 The [portable runbook](.engineering/RUNBOOK.md), three templates, five skill files
 and [operator walkthroughs](.engineering/README.md#start-walkthrough-with-pasted-ticket-text)
 are available, along with the [confirmed source policy](docs/POLICY-ADOPTION.md)
@@ -12,7 +12,9 @@ and complete synthetic fixture materials. Fifteen labeled dry runs passed; no
 complete live workflow or automated enforcement was exercised. See the
 [adoption guide and first-ticket invocation](docs/ADOPTION.md).
 Native skill discovery depends on the host; the portable entry works from text.
-There is no CLI at this stage.
+The [local CLI](.engineering/tools/README.md) now provides read-only `validate`.
+Checkpoint writing, verification execution and the explicit readiness command
+remain later MVP 2 work.
 
 ## Start here
 
@@ -25,6 +27,7 @@ There is no CLI at this stage.
 - [Skill implementation results](docs/B02-RESULTS.md): B02 verification and limits.
 - [Policy and fixture results](docs/B03-RESULTS.md): B03 checks and manual schema review.
 - [MVP 1 exercise results](docs/B04-RESULTS.md): fifteen dry runs, actual observations and limits.
+- [Validator implementation results](docs/B05-RESULTS.md): actual core tests, schema validation and limits.
 - [Prepared contracts and fixtures](.engineering/README.md): versioned preparation assets.
 
 ## Delivery sequence
@@ -36,9 +39,8 @@ There is no CLI at this stage.
 3. **Pilot:** ten real tickets with intervention, correctness, review and effort metrics.
    Expand packaging or integrations only when the results justify them.
 
-The next planned work item is **EWT-B05**, the MVP 2 validator/identity core, when
-that stage enters scope. There is no CLI yet. Build this toolkit in this repository;
-adopt and configure it separately in each consuming repository.
+The next work item is **EWT-B06**, guarded checkpoints and recovery. Build this
+toolkit in this repository; adopt and configure it separately in each consuming repository.
 
 ## Development workflow
 
@@ -53,12 +55,14 @@ bootstrap; use `codex/<topic>` when a new working branch is useful. Never force-
 or merge as part of the toolkit's ticket runner.
 
 Windows preparation uses `python` and Git. Python 3.13.3 is available on the initial
-machine; its `py` launcher fails to find an installation. No third-party dependency
-has been added. Unix support must be exercised before being claimed.
+machine; its `py` launcher fails to find an installation. The validator's pinned
+dependencies are isolated in ignored `.venv`; see the local CLI setup guide.
+Unix support must be exercised before being claimed.
 
 Run `python scripts/check_repository.py` and
 `python -m unittest discover -s scripts/tests -p 'test_*.py' -v` for the source
 repository checks. Their limits and actual policy argv are in the adoption guide.
+Run `.\.venv\Scripts\python.exe .engineering/tools/run_tests.py` for the core suite.
 
 ## Local records
 

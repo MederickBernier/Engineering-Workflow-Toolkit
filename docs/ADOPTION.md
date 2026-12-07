@@ -3,19 +3,21 @@
 MVP 1 is the portable runbook/skills/files workflow, with manual gates and
 fingerprint/recovery checks. Fifteen labeled dry runs have been completed;
 [B04 results](B04-RESULTS.md) describe exactly what was and was not executed.
-There is no EWT CLI, automated state lock or readiness enforcement yet.
+B05 now supplies a read-only validate CLI. There is no guarded state writer,
+automated lock or explicit readiness operation yet; see [local setup](../.engineering/tools/README.md).
 
 ## Source repository first ticket
 
 The source policy is configured with the confirmed repository-operator roles and
-three observed check commands. The following exact plain-text invocation is a
+four configured check commands (including the B05 core suite). Prepare the isolated
+environment before a source ticket. The following exact plain-text invocation is a
 small first T1 ticket proposal, **not a ticket executed by B04**:
 
 > Read .engineering/RUNBOOK.md and the applicable repository instructions.
 > Execute the supplied ticket in this repository. Ticket ID: EWT-PILOT-001.
 > Ticket text: Remove trailing whitespace from README.md only, preserving every
 > other byte and its final newline. If it is already clean, record a verified no-op.
-> Use .engineering/policy.json and its three configured checks. Preserve unrelated
+> Use .engineering/policy.json and all configured checks. Preserve unrelated
 > work. Prepare local delivery and a PR draft; this run has no remote-action grant.
 
 Native equivalent, if available: `$execute-ticket EWT-PILOT-001` with the same
@@ -82,8 +84,9 @@ License/distribution choices remain the owner's input before packaged distributi
   remain unverified; do not claim those from a manual dry-run result.
 - Native skill files are advertised by the host, but no native invocation was
   exercised as a complete ticket. Plain-text routing remains the portable interface.
-- Full schema validation, guarded checkpoint locks, safe path enforcement, command
-  evidence crediting and recomputed readiness are MVP 2 work. MVP 1 depends on the
+- B05 validates schemas, declared identities and record invariants. Guarded checkpoint
+  locks, write enforcement, observed command capture and the explicit readiness
+  operation remain MVP 2 work. MVP 1 depends on the
   operator/assistant following the runbook and actual host controls.
 - For each target, resolve approvers, check commands, retention and reviewer path.
   The source operator mapping is confirmed only for this source repository.

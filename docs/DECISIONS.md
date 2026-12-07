@@ -96,3 +96,26 @@ that alter public formats, authority or behavior with the exact proposed change.
 
 Consumer role/check/retention mappings, actual independent reviewers per T2+ run,
 distribution/license and future integrations remain scoped inputs for their stages.
+
+## B05 implementation decisions
+
+- The operator's next-stage request entered MVP 2 scope. O04 is resolved for the
+  current implementation with jsonschema 4.26.0 and rfc3339-validator 0.1.4, isolated
+  in `.venv`, plus a resolved dependency lock. No global package install or supported
+  Unix/runtime-range claim was made. Upstream format requirements were checked in
+  the [official documentation](https://python-jsonschema.readthedocs.io/en/stable/validate/).
+- The four supplied schemas remain byte-for-byte unchanged. Separate versioned
+  context and retained JSON provenance are documented in
+  [tools/RECORDS.md](../.engineering/tools/RECORDS.md), resolving the manual approval
+  subject/details ambiguity for machine validation without adding record fields.
+- Read-only validate checks current declared plan/candidate identities, roles,
+  references and ready/accepted record claims. It does not authenticate human/chat
+  evidence, execute checks, establish prior action ordering or enforce transitions.
+  Original host provenance remains necessary; B06 handles guarded writes/history.
+- Starting snapshots retain working and index identities; candidates include planned
+  scope and explicit verification inputs, discover untracked additions and preserve
+  unchanged unrelated starting work. Unknown ignored/toolchain dependencies must be
+  declared; symlink/reparse/submodule identity is conservatively unsupported.
+- Source policy now includes tools and a mandatory core-tests check with a 300-second
+  timeout. This supports the newly authorized source implementation and strengthens
+  its checks; it supplies no automatic grants to future ticket subjects.

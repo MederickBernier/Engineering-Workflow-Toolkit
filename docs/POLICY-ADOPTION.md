@@ -48,8 +48,9 @@ does not grant the action. Ignored run outputs do not belong in candidate identi
 | diff-check | `git diff --check HEAD` | Read-only whitespace check of tracked changes; additions also need the repository check and full candidate inspection. |
 | repository-check | `python scripts/check_repository.py` | Reads Git-listed tracked/untracked text assets; validates strict JSON syntax, local Markdown targets/anchors and whitespace. Does not fetch external URLs or evaluate EWT records/gates. |
 | repository-check-tests | `python -m unittest discover -s scripts/tests -p 'test_*.py' -v` | Runs the structural check's failure-mode tests in disposable system temp folders; Python may create ignored bytecode caches. Require positive executed/pass counts and no failures. |
+| core-tests | `.\.venv\Scripts\python.exe .engineering/tools/run_tests.py` | B05 validator/identity tests use disposable Git repos and injected decisions/reviews. Requires the isolated locked environment; positive counts/no failures, with capability skips exposed. Timeout 300 seconds. |
 
-All tiers require all three checks; remediation is limited to three cycles. These
+All tiers require all four checks; remediation is limited to three cycles. These
 checks suit the present file-based toolkit. A later runtime/behavior ticket needs
 appropriate criterion-specific checks configured through the owner's process.
 No network, dependency installation, PR mutation, production operation or CI edit
@@ -59,10 +60,12 @@ already exists in the operator's original request and remains separate.
 ## Validation and platform
 
 Use installed `python` (3.13.3) on the inspected Windows machine; its `py` launcher
-does not find an installation. No package dependency is added. Full Draft 2020-12
-validation is unavailable without an approved validator, so MVP 1 uses the explicit
+does not find an installation. B05 adds an isolated locked validator environment and
+the tools edit root/core check; [setup instructions](../.engineering/tools/README.md)
+describe it. Full Draft 2020-12/UTC format validation now runs in that environment.
+For MVP 1-only adoption without the local CLI, the fallback remains the explicit
 [manual checklist](../.engineering/RUNBOOK.md#10-manual-validation-checklist) plus
-strict JSON/reference checks. This does not claim automated schema/gate enforcement.
+strict JSON/reference checks. Record validation does not enforce actual actions or authenticate grants.
 Unix adoption must configure its interpreter and verify platform behavior first.
 
 Independent reviewers remain a per-run prerequisite for T2+. They can be a separate

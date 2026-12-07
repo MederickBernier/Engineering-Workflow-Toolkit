@@ -18,12 +18,14 @@ as executed work or grants. Check off work only with an inspectable result.
   adoption guide; see [results and execution limits](B04-RESULTS.md).
 - [x] MVP 1: workflow installed and manually exercised (EWT-B01 through EWT-B04).
   Zero complete EWT scenarios were executed; no automated enforcement is claimed.
+- [x] EWT-B05: read-only validate CLI, schema/semantic checks and identity core;
+  see [actual checks and limits](B05-RESULTS.md).
 - [ ] MVP 2: local enforcement implemented and tested (EWT-B05 through EWT-B09).
 - [ ] Pilot: ten real tickets evaluated (EWT-B10).
 
 The repository began with no commits and only the handoff. At that point there
 was no language, test command, CI, application code or review configuration to preserve.
-B03 added source-repository structural checks and their unittest suite; no EWT CLI exists.
+B03 added source structural checks; B05 added the read-only validator and core tests.
 The existing branch is `master`; the configured origin is
 `https://github.com/MederickBernier/Engineering-Workflow-Toolkit.git`.
 The initial remote inspection returned no refs. Source code and consumer adoption
@@ -144,9 +146,9 @@ Push the coherent passing MVP 1 milestone. Stop here if only MVP 1 is authorized
 
 ## MVP 2: local enforcement
 
-These work items are planned follow-up. MVP 1 work does not start CLI
-implementation or install dependencies. Python 3 is the proposed language
-because the repository has no established runtime and Python is available.
+MVP 2 entered scope on the operator's next-stage request after B04. B05 uses
+Python 3.13.3 on Windows with isolated pinned validation dependencies. Remaining
+commands follow in B06–B09; no other platform support is claimed yet.
 
 ### EWT-B05 — Build the validator and identity core
 
@@ -241,4 +243,5 @@ need schema plus semantic fixture review. CLI boundaries need behavior tests for
 their failure modes. Record exact outcomes and execution versus simulation in
 the acceptance matrix. Source checks now run with `python scripts/check_repository.py`
 and `python -m unittest discover -s scripts/tests -p 'test_*.py' -v`; no application
-runtime or EWT command suite is present yet.
+runtime is present. B05 adds `.\.venv\Scripts\python.exe .engineering/tools/run_tests.py`
+as the mandatory core check; the local CLI currently exposes validate only.

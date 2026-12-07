@@ -12,6 +12,11 @@ Every adopting repository needs its own valid active policy; without one, only
 permitted read-only discovery and blocker checkpointing may proceed through EWT.
 The mapper policy and records are synthetic examples, never live authority.
 
+B05 adds an optional [local validator](tools/README.md) and formalizes
+[machine provenance/snapshot conventions](tools/RECORDS.md). It reads and validates
+current records; it does not write state, execute checks, authenticate sources or
+grant permission. Manual checkpoint ownership remains necessary until B06.
+
 ## 1. Entry and authority
 
 Start with the ticket text, an approved local file or a source already authorized
@@ -74,6 +79,7 @@ checkpoint that must be supplied on resume. Sharing/export needs appropriate sco
 | `contract.json` | Complete objective, risk, scope, invariants, criteria/check links and checkpoints; before leaving impact. May be absent during early intake/discovery. |
 | `plan.md` | Steps, effects, criterion/risk mapping, rollback, checks and gates; before implementation. |
 | `state.json` | Single authoritative phase/status checkpoint, decisions and approvals. |
+| `context.json` | B05 auxiliary machine context for writer, instructions/inputs and referenced snapshots; see tools/RECORDS.md. |
 | `evidence.json` | Append-ordered checks/reviews and current criterion assessments; when observations first exist, required for delivery. |
 | `snapshots/` | Immutable starting manifests, plan/candidate/checkpoint subjects and approved input copies or references. |
 | `logs/` | Sanitized observations; do not infer an execution from a planned log path. |
@@ -385,9 +391,9 @@ retain the actual authorized answer and details, not merely a claimed grant.
 | `equivalent_check` | `equivalent_check:<original-id>:<replacement-id>` | Current plan digest; both configured check IDs, rationale, same criterion mapping and authorized verification approver. Preserve the original outcome. |
 | `final` | `candidate` | Current candidate digest; authorized final acceptance after fresh readiness evaluation. |
 
-Local action/checkpoint IDs are unique within the run. This is a manual referenced
-artifact convention, not a new schema/parser. MVP 2 must formalize unambiguous
-machine resolution before enforcement. Use actor `policy` only where the gate
+Local action/checkpoint IDs are unique within the run. B05 formalizes referenced
+JSON provenance for [machine validation](tools/RECORDS.md); the original four schemas
+are unchanged. This does not authenticate sources or enforce writes. Use actor `policy` only where the gate
 explicitly allows it, with source_ref to the actual captured policy. T2+ final
 acceptance and T3+ plan approval cannot be satisfied by policy actor.
 
