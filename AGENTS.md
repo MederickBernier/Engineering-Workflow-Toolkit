@@ -2,14 +2,14 @@
 
 - Read `EWT-Implementation-Handoff.md`, `docs/BUILD-PLAN.md` and
   `docs/DECISIONS.md` before implementation. Keep work aligned with the current
-  milestone; the current next item is EWT-B01, MVP 1 workflow authoring.
+  milestone; the current next item is EWT-B02, the five skill entry points.
 - This repository builds the toolkit. A consuming repository's ticket policy must
   be configured separately. The mapper policy and records are synthetic fixtures;
   do not use them to authorize source edits, commands or remote actions.
 - Keep the original handoff intact as the baseline. Record interpretations and
   proposed contract changes explicitly; do not silently change its schemas.
-- Maintain one authoritative lifecycle in `.engineering/RUNBOOK.md` when it is
-  implemented. Skills should point to its relevant sections. Before creating skills,
+- Maintain one authoritative lifecycle in `.engineering/RUNBOOK.md`.
+  Skills should point to its relevant sections. Before creating skills,
   read the available skill-creator instructions.
 - Preserve unrelated and pre-existing work. Keep live run records and sanitized
   logs in ignored `/.engineering/runs/`; never commit actual tickets or secrets.

@@ -1,7 +1,8 @@
 # Acceptance and evidence plan
 
 Source: handoff section 10. **All workflow cases below are NOT RUN.** Preparation
-checks in `PREPARATION.md` do not count as workflow execution. Replace status only
+checks in `PREPARATION.md` and the [B01 content self-check](B01-RESULTS.md#content-self-check)
+do not count as workflow execution. Replace status only
 when a report identifies the actual setup, steps, effects, transitions, decisions,
 expected result, observed result and artifact references.
 

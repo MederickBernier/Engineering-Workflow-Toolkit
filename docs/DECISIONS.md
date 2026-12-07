@@ -61,5 +61,18 @@ action; reuse existing authorized facts and ask only when the missing input matt
    Document an explicit policy for an unborn repository; do not assume `HEAD`
    exists or manufacture a base. This source repository now has a baseline commit.
 
+## B01 design dispositions
+
+The runbook now specifies manual subject conventions in section 5.4; source
+references retain the exact grant details without adding state fields. Early-phase
+contract absence, stable finding IDs and explicit closure, plan/candidate/start
+manifests, mutable-output exclusions and the unborn-base blocker are documented.
+These are MVP 1 operating conventions, not completed machine enforcement.
+
+Before MVP 2, formalize artifact resolution and structured grant parsing, pin
+canonical/manifest examples and implement platform-specific command cleanup.
+Launcher configuration, complete fixture inputs and actual platform coverage remain
+open in their planned work items. No supplied schema was changed for B01.
+
 Resolve ordinary internal conventions as recorded A1 choices. Escalate decisions
 that alter public formats, authority or behavior with the exact proposed change.

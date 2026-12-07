@@ -4,9 +4,10 @@ EWT turns a ticket and an existing repository into a verified, reviewable change
 package. It records decisions, scope, checks and checkpoints so work can resume in
 a fresh session. Consequential decisions remain with the appropriate human.
 
-**Status: planning and preparation complete; MVP 1 implementation is next.**
-The toolkit is not installed or ready to execute live tickets yet. There is no CLI,
-active repository policy, runbook or installed skill set at this stage.
+**Status: EWT-B01 complete; MVP 1 implementation is in progress.**
+The [portable runbook](.engineering/RUNBOOK.md) and three templates are available.
+The toolkit is not ready for live tickets: active policy, installed skills and
+fixture exercises remain to be delivered. There is no CLI at this stage.
 
 ## Start here
 
@@ -15,6 +16,7 @@ active repository policy, runbook or installed skill set at this stage.
 - [Decisions and open inputs](docs/DECISIONS.md): defaults, limits and when input is needed.
 - [Acceptance matrix](docs/ACCEPTANCE-MATRIX.md): all sixteen handoff cases and planned evidence.
 - [Preparation results](docs/PREPARATION.md): repository inspection and actual checks.
+- [Runbook implementation results](docs/B01-RESULTS.md): B01 verification and limits.
 - [Prepared contracts and fixtures](.engineering/README.md): versioned preparation assets.
 
 ## Delivery sequence
@@ -26,7 +28,7 @@ active repository policy, runbook or installed skill set at this stage.
 3. **Pilot:** ten real tickets with intervention, correctness, review and effort metrics.
    Expand packaging or integrations only when the results justify them.
 
-The next work item is **EWT-B01** in the build plan. Implement MVP 1 before starting
+The next work item is **EWT-B02** in the build plan. Implement MVP 1 before starting
 the CLI. Build this toolkit in this repository; adopt and configure it separately
 in each consuming repository.
 
