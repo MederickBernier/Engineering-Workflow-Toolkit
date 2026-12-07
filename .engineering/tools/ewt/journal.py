@@ -62,6 +62,9 @@ def capture(repo, run, state, policy, contract, evidence, context):
         ref(value)
     for name in context.get("instruction_paths", []) + context.get("verification_inputs", []):
         add(safe_path(repo, name, must_exist=True))
+    from .observations import retained
+    for path in retained(run, evidence, allow_pending=True):
+        add(path, immutable=True)
     return {"state": state, "policy": policy, "contract": contract, "evidence": evidence,
             "context": context, "files": dict(sorted(files.items()))}
 

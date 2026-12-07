@@ -527,6 +527,11 @@ class RunValidator:
                 operation()
             except (InvalidInput, OSError, ValueError, TypeError, KeyError) as exc:
                 self.errors.append(f"{operation.__name__}: {exc}")
+        from .observations import retained
+        try:
+            retained(self.run, self.evidence)
+        except (InvalidInput, OSError, ValueError, TypeError, KeyError) as exc:
+            self.errors.append(f"verification observations: {exc}")
         if self.managed and not self.errors:
             from .journal import capture, check_managed
             try:

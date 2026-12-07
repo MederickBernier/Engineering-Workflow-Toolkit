@@ -21,7 +21,7 @@ class RepositoryCase(unittest.TestCase):
         self.assertEqual(self.repo.parent, Path(tempfile.gettempdir()).resolve())
         self.assertTrue(self.repo.name.startswith("ewt-core-test-"))
         self.addCleanup(self.directory.cleanup)
-        self.write(".gitignore", "/.engineering/runs/\n")
+        self.write(".gitignore", "/.engineering/runs/\n__pycache__/\n")
         self.write("AGENTS.md", "Fixture instructions.\n")
         self.write("README.md", "Fixture.\n")
         self.write("src/mod.py", "value = 1\n")

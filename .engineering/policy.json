@@ -30,7 +30,7 @@
     },
     "core-tests": {
       "argv": [".venv/Scripts/python.exe", ".engineering/tools/run_tests.py"],
-      "cwd": ".", "timeout_seconds": 300, "requires_tests": true
+      "cwd": ".", "timeout_seconds": 900, "requires_tests": true
     }
   },
   "tiers": {

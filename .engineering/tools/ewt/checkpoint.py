@@ -1,6 +1,7 @@
 """Guarded state commits. Direct writes outside this CLI remain subject to host controls."""
 
 from datetime import datetime
+from contextlib import nullcontext
 from pathlib import Path
 
 from .errors import Blocked, InvalidInput
@@ -183,14 +184,17 @@ def transition(repo, run, previous, validator, decision_file, entry):
     return control, gates
 
 
-def checkpoint(repo, run_id, expect_sequence, next_state_file, *, decision_file=None, adopt_current=None, _fault=None):
+def checkpoint(repo, run_id, expect_sequence, next_state_file, *, decision_file=None, adopt_current=None, _fault=None, _held_lock=None):
     repo, run = run_directory(repo, run_id)
     if type(expect_sequence) is not int or expect_sequence < 0:
         raise InvalidInput("expected sequence must be a nonnegative integer")
     if next_state_file == "state.json" or next_state_file.startswith(".ewt/"):
         raise InvalidInput("proposal must be a separate run-relative file outside control storage")
     fault = _fault or (lambda stage: None)
-    with storage.writer_lock(run) as lock:
+    with (storage.writer_lock(run) if _held_lock is None else nullcontext(_held_lock)) as lock:
+        if not lock.owner or lock.run != run:
+            raise InvalidInput("checkpoint needs this run's owned writer lock")
+        lock.check_identity()
         fault("locked")
         state_path = safe_path(run, "state.json", must_exist=True)
         old_raw = state_path.read_bytes()
