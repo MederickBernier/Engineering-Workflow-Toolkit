@@ -1,0 +1,112 @@
+{
+  "purpose": "Actual supporting primitive observations for manual MVP 1 dry runs; not EWT run or gate-enforcement evidence",
+  "platform": "Windows",
+  "python": "3.13.3",
+  "source_revision": "50c5eab2d7fc4ed98999fac203932689988cda44",
+  "commands": [
+    {
+      "id": "failed-command",
+      "argv": [
+        "python",
+        "-c",
+        "raise SystemExit(1)"
+      ],
+      "cwd": "<disposable-fixture>",
+      "started_at": "2026-12-07T01:23:41.024921+00:00",
+      "exit_code": 1,
+      "outcome": "completed",
+      "ended_at": "2026-12-07T01:23:41.077368+00:00",
+      "output": ""
+    },
+    {
+      "id": "missing-command",
+      "argv": [
+        "ewt-b04-deliberately-missing-executable"
+      ],
+      "cwd": "<disposable-fixture>",
+      "started_at": "2026-12-07T01:23:41.077693+00:00",
+      "exit_code": null,
+      "outcome": "unavailable",
+      "ended_at": "2026-12-07T01:23:41.084492+00:00",
+      "output": "Executable not found; no child was started and no exit code exists.\n"
+    },
+    {
+      "id": "timed-out-command",
+      "argv": [
+        "python",
+        "-c",
+        "import time; time.sleep(2)"
+      ],
+      "cwd": "<disposable-fixture>",
+      "started_at": "2026-12-07T01:23:41.086049+00:00",
+      "exit_code": null,
+      "outcome": "timed_out",
+      "timeout_seconds": 0.1,
+      "ended_at": "2026-12-07T01:23:41.202066+00:00",
+      "output": "Observed timeout; subprocess.run terminated/reaped the direct child. No descendant processes were started.\n"
+    },
+    {
+      "id": "zero-tests-discovery",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "empty-tests",
+        "-v"
+      ],
+      "cwd": "<disposable-fixture>",
+      "started_at": "2026-12-07T01:23:41.202653+00:00",
+      "exit_code": 5,
+      "outcome": "completed",
+      "ended_at": "2026-12-07T01:23:41.340331+00:00",
+      "output": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n"
+    },
+    {
+      "id": "zero-tests-zero-exit",
+      "argv": [
+        "python",
+        "-c",
+        "import unittest; unittest.TextTestRunner().run(unittest.TestSuite())"
+      ],
+      "cwd": "<disposable-fixture>",
+      "started_at": "2026-12-07T01:23:41.340721+00:00",
+      "exit_code": 0,
+      "outcome": "completed",
+      "ended_at": "2026-12-07T01:23:41.461345+00:00",
+      "output": "\n----------------------------------------------------------------------\nRan 0 tests in 0.000s\n\nNO TESTS RAN\n"
+    },
+    {
+      "id": "passing-command",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "one-test",
+        "-v"
+      ],
+      "cwd": "<disposable-fixture>",
+      "started_at": "2026-12-07T01:23:41.463393+00:00",
+      "exit_code": 0,
+      "outcome": "completed",
+      "ended_at": "2026-12-07T01:23:41.615109+00:00",
+      "output": "test_fixture (test_fixture.FixtureTest.test_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+    }
+  ],
+  "hash_observations": {
+    "original": "sha256:d4ce225f526eff29b3f4bb8992b595cf1f8789226455ff174dfb384d25bde36c",
+    "bytes_changed": "sha256:de335ba16f38d4d846798cedca3b38590b3525ae0cfdf8b36b150ccbf98471aa",
+    "path_added": "sha256:37721b28db60daa7a3659766ad16211eaa5f9134f77c9477e3d4c1eee464f599",
+    "manifest_mode_changed": "sha256:960adefd770987b84e396ef6dff4f879a427d272bc170448b01ace3e9c0082d8",
+    "limit": "Toy manifests show hash sensitivity; not full candidate construction or actual executable-bit enforcement."
+  },
+  "sentinel": {
+    "before": "sha256:bb25639ca30352ebe446baeb43beff322ceca619104177ec34ef095037b39bbe",
+    "after": "sha256:bb25639ca30352ebe446baeb43beff322ceca619104177ec34ef095037b39bbe",
+    "limit": "No unsafe write attempted; unchanged content does not establish host/CLI path enforcement."
+  },
+  "initial_attempt": "An initial assertion assumed discovery returned zero for no tests; observed Python 3.13 exit 5 instead. Corrected the expectation and added a direct empty-suite wrapper to observe exit 0 with zero tests."
+}

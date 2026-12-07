@@ -14,7 +14,10 @@ as executed work or grants. Check off work only with an inspectable result.
   [verification and limits](B02-RESULTS.md).
 - [x] EWT-B03: confirm source policy, add real checks and complete mock fixture
   materials; see [verification and limits](B03-RESULTS.md).
-- [ ] MVP 1: workflow installed and exercised (EWT-B01 through EWT-B04).
+- [x] EWT-B04: fifteen labeled manual dry runs, actual supporting observations and
+  adoption guide; see [results and execution limits](B04-RESULTS.md).
+- [x] MVP 1: workflow installed and manually exercised (EWT-B01 through EWT-B04).
+  Zero complete EWT scenarios were executed; no automated enforcement is claimed.
 - [ ] MVP 2: local enforcement implemented and tested (EWT-B05 through EWT-B09).
 - [ ] Pilot: ten real tickets evaluated (EWT-B10).
 

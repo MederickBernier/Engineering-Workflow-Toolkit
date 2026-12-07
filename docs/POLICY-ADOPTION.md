@@ -5,8 +5,8 @@ their own paths, commands and real authority mapping. The mapper policy is synth
 
 The [policy](../.engineering/policy.json) uses the operator-confirmed role mapping
 and standard tier gates below. It is configured for this source repository;
-MVP 1 scenario exercises remain B04 work before declaring the toolkit ready for
-live use. Do not infer an approver identity from a Git author or a fixture actor.
+B04's manual/dry-run MVP 1 gate is complete; [its limits](B04-RESULTS.md) remain
+explicit. Do not infer an approver identity from a Git author or a fixture actor.
 
 ## Owner confirmation
 

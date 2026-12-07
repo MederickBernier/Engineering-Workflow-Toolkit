@@ -18,6 +18,7 @@ Do not use fixture approvals or a sample verdict to clear a live gate.
 The [case inventory](cases.md) and [initial state](initial-state.json) are ready
 for exercises. The worked story's logical repo paths map to a mock context snapshot,
 not runnable mapper code. It has no recomputable live fingerprints and must fail
-live readiness. EWT-B04 will exercise the MVP 1 cases. EWT-B05 onward adds deterministic
-validation and enforcement tests. Until then the workflow cases are **not run**;
-see [the matrix](../../docs/ACCEPTANCE-MATRIX.md).
+live readiness. [EWT-B04](b04/EXERCISES.md) records fifteen manual dry-run passes;
+zero complete workflows were executed. [b04-observations.json](b04-observations.json)
+contains separate actual primitive observations. EWT-B05 onward adds deterministic
+validation and enforcement tests; see [the matrix](../../docs/ACCEPTANCE-MATRIX.md).

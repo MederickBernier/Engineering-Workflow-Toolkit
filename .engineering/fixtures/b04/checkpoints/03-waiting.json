@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "ewt-2049-01",
+  "ticket_id": "2049",
+  "sequence": 2,
+  "updated_at": "2026-01-15T14:10:00Z",
+  "status": "WAITING_FOR_INPUT",
+  "current_phase": "impact",
+  "completed_phases": [
+    "intake",
+    "discovery"
+  ],
+  "tier": "T2",
+  "base_revision": "0987654321098765432109876543210987654321",
+  "plan_digest": null,
+  "candidate": null,
+  "decisions": [
+    {
+      "id": "D1",
+      "category": "A2",
+      "question": "Should reserved water quantities be skipped or retained?",
+      "evidence_refs": [
+        "ticket.md",
+        "repo:tests/test_mapper.py"
+      ],
+      "blocking": true,
+      "resolution": null
+    }
+  ],
+  "approvals": [],
+  "remediation_cycles": 0,
+  "blocker": {
+    "reason": "A2 decision D1 is pending before mapper edits.",
+    "resume_when": "Authorized domain owner explicitly answers D1.",
+    "reference": "fixture:decision-D1"
+  }
+}

@@ -3,8 +3,11 @@
 The [portable runbook](RUNBOOK.md), three templates and five repository-local skill
 files are implemented. The source policy is configured with confirmed operator
 roles and real checks; complete synthetic fixture materials are supplied. The
-workflow still needs B04 exercises before live-ticket use. The next item is
-[EWT-B04](../docs/BUILD-PLAN.md#ewt-b04--exercise-mvp-1-and-prepare-adoption).
+MVP 1 manual delivery gate is complete via fifteen labeled dry runs, with zero
+complete executed EWT scenarios. See [adoption and first-ticket invocation](../docs/ADOPTION.md).
+The next planned build item is
+[EWT-B05](../docs/BUILD-PLAN.md#ewt-b05--build-the-validator-and-identity-core)
+when MVP 2 enters scope.
 
 | Path | Current content |
 |---|---|
@@ -16,7 +19,8 @@ workflow still needs B04 exercises before live-ticket use. The next item is
 | `fixtures/` | Original mapper blocks, initial state, mock supporting artifacts and case setups. |
 | `runs/` | Reserved ignored path for future local run records; no live run has been created. |
 
-MVP 1 fixture exercises are next. MVP 2 will add `tools/`; it is not represented
+MVP 1 exercises are recorded in [B04 results](../docs/B04-RESULTS.md).
+MVP 2 will add `tools/`; it is not represented
 by a placeholder CLI. Each adopting repository needs its own valid policy and
 real check commands; do not copy this source policy or the mapper fixture blindly.
 See [policy adoption](../docs/POLICY-ADOPTION.md) and the
@@ -50,8 +54,8 @@ self-check, not independent review.
 This is an illustrative walkthrough of the synthetic mapper story, **not an
 executed scenario or live ticket**. Use it after a consuming repository has real
 policy, commands and approver identities. A missing policy restricts EWT to permitted
-discovery and checkpointing. This source policy is now configured, but its B04
-fixture exercises are still pending.
+discovery and checkpointing. This source policy is configured; its B04 manual
+exercise results do not substitute for real ticket evidence or target setup.
 
 1. In the adopting repository, supply this plain-text instruction, replacing the
    example ticket with the actual request:
@@ -153,5 +157,5 @@ context is reported as a limit or blocker, not filled with an invented pass.
 
 Actual checks and limits are recorded in [B01 results](../docs/B01-RESULTS.md) and
 [B02 results](../docs/B02-RESULTS.md) and [B03 results](../docs/B03-RESULTS.md).
-These walkthroughs are not EWT-01/EWT-03 execution evidence; B03 supplied inputs
-and B04 will exercise them.
+These walkthroughs are not complete EWT-01/EWT-03 execution evidence; B03 supplied
+inputs and [B04](../docs/B04-RESULTS.md) recorded manual dry runs and their limits.

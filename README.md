@@ -4,11 +4,13 @@ EWT turns a ticket and an existing repository into a verified, reviewable change
 package. It records decisions, scope, checks and checkpoints so work can resume in
 a fresh session. Consequential decisions remain with the appropriate human.
 
-**Status: EWT-B03 complete; MVP 1 fixture exercises are next.**
+**Status: MVP 1 manual workflow delivery complete (EWT-B04).**
 The [portable runbook](.engineering/RUNBOOK.md), three templates, five skill files
 and [operator walkthroughs](.engineering/README.md#start-walkthrough-with-pasted-ticket-text)
 are available, along with the [confirmed source policy](docs/POLICY-ADOPTION.md)
-and complete synthetic fixture materials. B04 exercises remain before live-ticket use.
+and complete synthetic fixture materials. Fifteen labeled dry runs passed; no
+complete live workflow or automated enforcement was exercised. See the
+[adoption guide and first-ticket invocation](docs/ADOPTION.md).
 Native skill discovery depends on the host; the portable entry works from text.
 There is no CLI at this stage.
 
@@ -22,6 +24,7 @@ There is no CLI at this stage.
 - [Runbook implementation results](docs/B01-RESULTS.md): B01 verification and limits.
 - [Skill implementation results](docs/B02-RESULTS.md): B02 verification and limits.
 - [Policy and fixture results](docs/B03-RESULTS.md): B03 checks and manual schema review.
+- [MVP 1 exercise results](docs/B04-RESULTS.md): fifteen dry runs, actual observations and limits.
 - [Prepared contracts and fixtures](.engineering/README.md): versioned preparation assets.
 
 ## Delivery sequence
@@ -33,9 +36,9 @@ There is no CLI at this stage.
 3. **Pilot:** ten real tickets with intervention, correctness, review and effort metrics.
    Expand packaging or integrations only when the results justify them.
 
-The next work item is **EWT-B04** in the build plan. Implement MVP 1 before starting
-the CLI. Build this toolkit in this repository; adopt and configure it separately
-in each consuming repository.
+The next planned work item is **EWT-B05**, the MVP 2 validator/identity core, when
+that stage enters scope. There is no CLI yet. Build this toolkit in this repository;
+adopt and configure it separately in each consuming repository.
 
 ## Development workflow
 

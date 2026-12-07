@@ -6,7 +6,8 @@ applicable repository instructions. The five skill entry points link here.
 
 **Installation status:** this runbook, its templates and repository-local skill
 files are available. This source repository has a confirmed policy and synthetic
-fixture materials; B04 exercises remain before claiming live-ticket readiness.
+fixture materials; B04 completed the specified manual/dry-run MVP 1 delivery gate.
+No complete live ticket, independent review or automated enforcement was exercised.
 Every adopting repository needs its own valid active policy; without one, only
 permitted read-only discovery and blocker checkpointing may proceed through EWT.
 The mapper policy and records are synthetic examples, never live authority.

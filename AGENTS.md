@@ -2,7 +2,8 @@
 
 - Read `EWT-Implementation-Handoff.md`, `docs/BUILD-PLAN.md` and
   `docs/DECISIONS.md` before implementation. Keep work aligned with the current
-  milestone; the current next item is EWT-B04, MVP 1 fixture exercises and adoption.
+  milestone; MVP 1 manual delivery is complete. The next planned item is EWT-B05,
+  the validator/identity core, when MVP 2 enters scope.
 - This repository builds the toolkit. A consuming repository's ticket policy must
   be configured separately. The mapper policy and records are synthetic fixtures;
   do not use them to authorize source edits, commands or remote actions.

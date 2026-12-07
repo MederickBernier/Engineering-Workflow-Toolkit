@@ -1,8 +1,9 @@
 # Fixture setup and case inventory
 
-Prepared inputs for MVP 1 exercises. **No EWT-01 through EWT-16 case has been
-executed or scored here.** B04 records actual or explicitly labeled dry-run
-observations; MVP 2 automates deterministic boundaries, including EWT-13.
+Prepared inputs for MVP 1 exercises. [B04's record](b04/EXERCISES.md) now supplies
+**fifteen labeled dry-run passes and zero complete executed EWT scenarios**.
+MVP 2 automates deterministic boundaries, including deferred EWT-13. Original mock
+records below remain synthetic inputs, not evidence of an actual mapper run.
 
 ## Mapper worked story
 
